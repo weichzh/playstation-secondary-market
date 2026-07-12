@@ -1,0 +1,12 @@
+[project]
+name = "manim-playstation-code"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "manim==0.20.1",
+    "Pillow>=10.0",
+    "numpy>=2.0",
+    "cairocffi>=1.7",
+]

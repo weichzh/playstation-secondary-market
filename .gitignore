@@ -1,0 +1,17 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+generated_text/
+generated_text_v2/
+media/
+tmp_validation/
+concat.txt
+playstation_secondary_market_improved_*.mp4
+playstation_secondary_market_v2_*.mp4
+
+# Virtual environments
+.venv

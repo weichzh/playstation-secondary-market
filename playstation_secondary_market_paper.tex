@@ -1,0 +1,1538 @@
+\documentclass[a4paper,11pt,oneside,fontset=none]{ctexbook}
+
+% =========================================================
+% 研究报告信息
+% =========================================================
+\newcommand{\ReportTitle}{可转售性、平台控制与数字发行}
+\newcommand{\ReportSubtitle}{PlayStation停止新游戏实体光盘制作的产业组织分析}
+\newcommand{\ReportTitleDisplay}{可转售性、平台\\控制与数字发行}
+\newcommand{\ReportSubtitleDisplay}{PlayStation停止新游戏\\实体光盘制作的产业组织分析}
+\newcommand{\ReportShortTitle}{PlayStation实体盘与二手市场经济学}
+\newcommand{\ReportDate}{2026年7月11日}
+\newcommand{\ReportType}{独立经济学研究报告}
+
+% =========================================================
+% 页面、字体与通用宏包
+% =========================================================
+\usepackage[a4paper,left=2.35cm,right=2.35cm,top=2.35cm,bottom=2.45cm]{geometry}
+\usepackage{fontspec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,tabularx,array,multirow,makecell}
+\usepackage{graphicx,caption,subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\usepackage{enumitem}
+\usepackage{footnote}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage{ragged2e}
+
+\setmainfont{TeXGyreTermes}
+\setCJKmainfont[
+  BoldFont=Noto Serif CJK SC Bold,
+  ItalicFont=Noto Serif CJK SC
+]{Noto Serif CJK SC}
+\setCJKsansfont[BoldFont=Noto Sans CJK SC Bold]{Noto Sans CJK SC}
+\newCJKfontfamily\kaishu{FandolKai-Regular.otf}
+\newCJKfontfamily\heavykaishu[AutoFakeBold=6]{FandolKai-Regular.otf}
+
+\definecolor{LogicColor}{RGB}{34,73,148}
+\definecolor{LogicDark}{RGB}{24,48,96}
+\definecolor{LogicBg}{RGB}{239,245,255}
+\definecolor{DefColor}{RGB}{174,91,25}
+\definecolor{DefBg}{RGB}{255,248,237}
+\definecolor{NoteColor}{RGB}{43,116,83}
+\definecolor{NoteBg}{RGB}{239,250,244}
+\definecolor{WarnColor}{RGB}{160,52,52}
+\definecolor{WarnBg}{RGB}{255,242,242}
+\definecolor{GrayBg}{RGB}{247,248,250}
+\definecolor{MainText}{RGB}{26,28,33}
+\color{MainText}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=LogicDark,
+  citecolor=LogicDark,
+  urlcolor=LogicColor,
+  pdftitle={\ReportTitle：\ReportSubtitle},
+  pdfauthor={\ReportType},
+  pdfsubject={二手游戏、耐用品、平台经济学与数字分发},
+  pdfkeywords={PlayStation, 二手盘, 数字发行, 耐用品, 平台经济学, 社会福利}
+}
+\urlstyle{same}
+
+\setstretch{1.43}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.18em}
+\setlength{\headheight}{24pt}
+\setlist[itemize]{leftmargin=2.2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.4em,itemsep=0.25em,topsep=0.35em}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\numberwithin{equation}{chapter}
+\renewcommand{\arraystretch}{1.28}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\ctexset{
+  chapter={
+    format=\centering,
+    nameformat=\fontsize{29pt}{36pt}\selectfont\heavykaishu\color{LogicColor},
+    titleformat=\fontsize{29pt}{36pt}\selectfont\heavykaishu\color{LogicColor},
+    aftername=\hspace{1.1em},
+    beforeskip=8pt,
+    afterskip=38pt
+  },
+  section={
+    format=\Large\bfseries\color{LogicDark},
+    beforeskip=22pt,
+    afterskip=13pt
+  },
+  subsection={
+    format=\large\bfseries\color{MainText},
+    beforeskip=16pt,
+    afterskip=8pt
+  }
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\kaishu \ReportShortTitle}
+\fancyhead[R]{\small\kaishu \ReportType}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{LogicColor}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\small\kaishu \ReportShortTitle}
+  \fancyhead[R]{\small\kaishu \ReportType}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.5pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{LogicColor}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% =========================================================
+% 数学记号与盒子环境
+% =========================================================
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\TS}{\mathrm{TS}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\tcbset{
+  researchbox/.style={
+    enhanced,breakable,
+    boxrule=0pt,frame hidden,
+    rounded corners,arc=5pt,
+    left=6mm,right=5mm,top=3.5mm,bottom=3.5mm,
+    before skip=1.1em,after skip=1.1em,
+    fontupper=\setstretch{1.38}\selectfont
+  }
+}
+
+\newtcolorbox{findingbox}[1][]{
+  researchbox,colback=LogicBg,
+  borderline west={3pt}{0pt}{LogicColor},
+  title={核心判断\ifstrempty{#1}{}{：#1}},
+  coltitle=LogicDark,fonttitle=\bfseries\large
+}
+\newtcolorbox{definitionbox}[1][]{
+  researchbox,colback=DefBg,
+  borderline west={3pt}{0pt}{DefColor},
+  title={概念\ifstrempty{#1}{}{：#1}},
+  coltitle=DefColor,fonttitle=\bfseries\large
+}
+\newtcolorbox{cautionbox}[1][]{
+  researchbox,colback=WarnBg,
+  borderline west={3pt}{0pt}{WarnColor},
+  title={识别限制\ifstrempty{#1}{}{：#1}},
+  coltitle=WarnColor,fonttitle=\bfseries\large
+}
+\newtcolorbox{methodbox}[1][]{
+  researchbox,colback=NoteBg,
+  borderline west={3pt}{0pt}{NoteColor},
+  title={方法说明\ifstrempty{#1}{}{：#1}},
+  coltitle=NoteColor,fonttitle=\bfseries\large
+}
+\newtcolorbox{plainbox}[1][]{
+  researchbox,colback=GrayBg,
+  borderline west={3pt}{0pt}{black!38},
+  title={#1},coltitle=black!78,fonttitle=\bfseries\large
+}
+
+\newcounter{proposition}[chapter]
+\renewcommand{\theproposition}{\thechapter.\arabic{proposition}}
+\newtcolorbox{propbox}[2][]{
+  researchbox,colback=LogicBg,
+  borderline west={3pt}{0pt}{LogicColor},
+  before title={\refstepcounter{proposition}},
+  title={命题 \theproposition\ifstrempty{#2}{}{（#2）}},
+  coltitle=LogicDark,fonttitle=\bfseries\large,#1
+}
+\newenvironment{proposition}[1][]{\begin{propbox}{#1}}{\end{propbox}}
+
+\renewenvironment{proof}[1][证明]{
+  \par\noindent\textbf{\color{LogicColor}#1：}\;
+}{
+  \hfill\textcolor{LogicColor}{$\blacksquare$}\par
+}
+
+% =========================================================
+% 标题页
+% =========================================================
+\newcommand{\MakeTitlePage}{%
+\begin{titlepage}
+  \centering
+  \vspace*{3.2cm}
+  {\fontsize{39pt}{50pt}\selectfont\heavykaishu\color{LogicColor}\ReportTitleDisplay\par}
+  \vspace{0.75cm}
+  {\fontsize{22pt}{31pt}\selectfont\bfseries\color{LogicDark}\ReportSubtitleDisplay\par}
+  \vspace{1.2cm}
+  {\Large\kaishu 二手盘的期权价值、前售市场效应、平台租金与社会福利\par}
+  \vfill
+  \begin{tcolorbox}[width=0.84\textwidth,colback=LogicBg,boxrule=0pt,arc=6pt,left=8mm,right=8mm,top=5mm,bottom=5mm]
+    \centering\large
+    \textbf{\ReportType}\par
+    \vspace{0.4em}
+    规范性评价基准：总剩余、创新与进入、竞争可争夺性、消费者选择、权利可信度及长期保存\par
+  \end{tcolorbox}
+  \vfill
+  {\large\kaishu \ReportDate\par}
+  \vspace{1.0cm}
+\end{titlepage}%
+}
+
+\begin{document}
+\frontmatter
+\MakeTitlePage
+
+\chapter*{摘要}
+\addcontentsline{toc}{chapter}{摘要}
+
+2026年7月1日，Sony Interactive Entertainment正式宣布：自2028年1月起，所有在PlayStation主机上发行的新游戏将停止制作实体光盘，改由PlayStation Store及零售商以数字形式销售；此前已经发行或在截止日前发行的实体版不受影响。索尼给出的公开解释是消费偏好与娱乐业整体向数字化迁移。本文不把企业声明直接视为因果证据，而是把它作为待解释的制度事实，利用耐用品、二手市场、信息产品与多边平台理论，分析实体盘退出的私人收益与社会后果。
+
+本文首先澄清资产性质：游戏光盘不是普通意义上的“塑料商品”，也不是可无限复制且多人同时使用的纯数字文件。它是“非竞争性代码内容”与“竞争性、可转让的实体凭证”构成的混合资产。光盘通常允许一份合法访问权在不同玩家之间按时间顺序转移，因此二手交易并不等同于复制或盗版。与汽车等二手耐用品相比，游戏盘几乎没有质量折旧，却有极快的注意力、剧透、网络活跃度和内容新鲜度折旧；与账号绑定的数字版相比，它把转让权嵌入了占有关系。
+
+核心理论结论是，二手市场对首售市场存在两个方向相反的作用。其一是\textbf{前售市场效应}：购买者把未来转售价视为一项看跌期权或退出权，因而愿意为一手实体盘支付更高的毛价格；转售还可能缓解预算约束，并以旧换新地支持下一次首购。其二是\textbf{替代效应}：流入二手市场的存量会与后续新盘竞争。厂商利润的净变化取决于“转售价值资本化”与“二手供给挤出”谁更强，也取决于DLC、订阅、广告、网络效应等互补收入。故“多人只给厂商贡献一份光盘收入”并不是充分的经济分析；反过来，“二手盘必然提高首售”也不是一般定理。
+
+本文建立了一个带有转售期权的消费者选择模型。对具有正的净可转售溢价的实体盘买家，若数字版维持相同标价，数字化等价于提高其有效价格。在线性均匀分布的说明性校准中，当标价为70、估值上限为100、净转售期权分别为5、10、15、20和25时，原实体盘买家在同价数字版上的理论转化率依次为85.7\%、75.0\%、66.7\%、60.0\%和54.5\%。这不是对PlayStation的实证估计，但严格展示了本文所考察机制成立所需的条件：要保持需求，数字价格、退款权、订阅价值或其他便利必须补偿被取消的转让权。
+
+对索尼而言，更完整的私人盘算可能包括：实体渠道固定成本在销量下降时迅速摊薄失败；数字渠道节省制造、物流、库存、退货和认证成本；平台能获得更完整的零售关系、交易数据、定价控制与硬件无光驱化的选择权；并可减少二手市场和独立零售对价格的约束。与此同时，数字化会损失一部分转售敏感、收藏型、带宽受限或重视长期访问的用户，并可能减少二手玩家带来的互补收入。索尼是平台经营者、商店、硬件商和第一方发行商的纵向一体化主体，其决策目标不同于单一游戏发行商，因此“渠道控制租金”在其计算中可能比单纯的光盘成本更重要。此处是基于可观察激励的推断，不是对索尼内部动机的事实断言。
+
+社会福利评价不能把厂商利润或玩家剩余单独当作目标。数字化若显著降低真实资源成本、促使价格下调、扩大访问，并维持竞争、可携权、退款与长期保存，可能提高总剩余；若只是取消转售而维持高标价、集中分发权、提高锁定并削弱可信的长期访问，则私人利润增加可能主要是租金转移，并伴随静态排除、进入障碍和保存损失。本文因而主张把政策与商业设计的重点从“是否保留塑料盘”转向“数字权利能否被转让、退款、继承、离线使用和在服务终止时获得保障”。可转让数字许可证、适度转售分成、最低持有期、官方回购、可选外置光驱与小批量实体版，通常比全有或全无的禁转售更值得试验。
+
+\noindent\textbf{关键词：}二手市场；耐用品；数字游戏；转售期权；双边平台；纵向一体化；市场势力；社会福利；数字产权
+
+\noindent\textbf{JEL分类：}D42，D43，D61，D91，L13，L15，L82，O34
+
+\begin{cautionbox}[研究性质]
+本文是一篇理论与制度研究报告，不是对索尼内部成本、合同或需求参数的审计。文中的数值模拟用于说明机制和敏感性，不能被解释为对2028年政策影响的点估计。对实际净效应的识别需要游戏-周-地区-格式层面的销量、价格、二手库存、折扣、互补消费与用户行为数据。
+\end{cautionbox}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\part{严谨研究}
+
+% =========================================================
+\chapter{问题、事实与评价基准}
+% =========================================================
+
+\section{已核验的制度事实}
+
+索尼官方公告可以被概括为三个可核验命题：第一，停止的是\textbf{2028年1月以后发行的新游戏}的实体光盘制作；第二，此前已经发行或将在截止日前发行的实体版不受该公告影响；第三，新游戏仍可在PlayStation Store以及零售商处以数字形式购买。公告把转型归因于消费偏好和娱乐业由实体向数字迁移，并称资源将用于改进玩家获取游戏的方式\citep{sonyblog2026}。路透社同期报道了相同政策，并引用索尼数据称2025财年完整游戏软件销量中约八成为数字下载\citep{reuters2026}。
+
+索尼2025财年补充资料给出的精确年度数字下载比例为78\%，2025财年第四季度为85\%。该比例的定义是：PS4和PS5完整游戏经数字交易售出的单位数，占完整游戏总单位数的比例。2025财年完整游戏销量为3.179亿份；同一资料还列示实体软件收入1,251.06亿日元、数字完整游戏收入10,556.88亿日元、追加内容收入13,596.17亿日元以及网络服务收入7,631.26亿日元\citep{sonyfy25}。
+
+\begin{cautionbox}[“78\%数字化”不等于“78\%在相同条件下偏好数字版”]
+该统计包含下载专属游戏、主机捆绑软件以及不同价格、促销、可得性和类型的作品。它并未只比较“同一游戏、同一价格、实体与数字同时有货”时的格式选择。因此，它能说明数字渠道规模和趋势，却不能直接识别取消实体盘后的因果转化率。把78\%当作“只要禁掉实体盘，剩余22\%也会无损转化”的证据，是典型的选择集内生性错误。
+\end{cautionbox}
+
+\begin{table}[H]
+\centering
+\caption{PlayStation实体盘政策与2025财年相关事实}
+\label{tab:facts}
+\begin{tabularx}{\textwidth}{L{3.5cm}Y L{3.2cm}}
+\toprule
+事实 & 内容 & 解释边界\\
+\midrule
+政策时间 & 2028年1月起，停止为此后新发行游戏制作实体光盘 & 不追溯影响此前发行的实体版\\
+销售渠道 & PlayStation Store与零售商继续销售数字形式 & 首售零售未必完全消失，但实体库存与二手流通机制消失\\
+年度数字单位比例 & FY2025为78\%，Q4为85\% & 包含下载专属、捆绑与不同价格条件，不能作为格式偏好的结构参数\\
+完整游戏单位销量 & FY2025为3.179亿份 & PS4与PS5合计，含捆绑软件\\
+收入结构 & 实体软件1,251.06亿日元；数字完整游戏10,556.88亿日元；追加内容13,596.17亿日元；网络服务7,631.26亿日元 & 各类别的会计确认口径不同，不宜直接推算格式利润率\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{研究问题}
+
+本文集中回答六个问题：
+\begin{enumerate}
+  \item 游戏光盘为何既是实体商品，又具有数字资产的经济特征？
+  \item 可转售性如何进入一手购买者的支付意愿？
+  \item 二手供给对后续新售的挤出，与前售市场效应如何同时进入厂商利润？
+  \item 索尼作为纵向一体化平台，为何可能比单一发行商更偏好数字独占分发？
+  \item 取消实体盘对总剩余、创新、进入、竞争与长期保存的净影响何时为正、何时为负？
+  \item 哪些数字许可证设计能够在节约实体成本的同时，保留转售带来的退出权与市场纪律？
+\end{enumerate}
+
+\section{不站队的规范性基准}
+
+本文不把“维护玩家利益”或“提高厂商利润”设为预定结论。评价对象是一个更繁荣、可持续且可争夺的市场。为避免把成本重复扣除，可用两种等价口径写社会目标：
+\begin{equation}
+\begin{aligned}
+W
+&\equiv V_{\mathrm{use}}-C_{\mathrm{real}}+I+E+P-X\\
+&=\CS+\Pi_{\mathrm{publisher}}+\Pi_{\mathrm{platform}}+\Pi_{\mathrm{retail}}+I+E+P-X.
+\end{aligned}
+\label{eq:welfare0}
+\end{equation}
+第一行中，$V_{\mathrm{use}}$是游戏使用的总价值，$C_{\mathrm{real}}$是开发、制造、带宽、交易和治理的真实资源成本。第二行是把同一静态市场盈余分解为消费者剩余与各主体的\textbf{经济利润}；这些利润已经扣除了其内部承担的资源成本，因此不能再减一次$C_{\mathrm{real}}$。$I$、$E$与$P$分别表示未被当期市场盈余充分反映的动态创新与品类多样性、进入与可争夺性、长期访问与文化保存价值；$X$表示未内部化的搜索、拥堵、锁定、排除、隐私或治理损失。不同主体之间的价格支付在总剩余中通常是转移，只有真实资源消耗、产出变化和外部性才改变总量。
+
+这一定义包含三层判断：
+\begin{itemize}
+  \item \textbf{静态效率：}已经开发完成的游戏应尽可能被估值高于边际交付成本的人使用；
+  \item \textbf{动态效率：}市场必须让优质开发与发行能够回收高额固定成本，并允许新进入者获得分发机会；
+  \item \textbf{制度效率：}产权边界、访问期限、退出权与平台规则必须足够可信，才能形成长期投资、购买和保存。
+\end{itemize}
+
+\begin{findingbox}[全文的最短结论]
+二手盘既是新盘的竞争者，也是新盘的一项随附金融权利。取消它相当于同时取消一个替代渠道和一项转售期权。索尼的私人最优由渠道固定成本、数字零售利润、平台控制和需求流失共同决定；社会最优还必须扣除竞争、选择、锁定与保存损失。两者没有理由天然一致。
+\end{findingbox}
+
+\section{证据层级与推断规则}
+
+本文把证据分为四层。第一层是索尼公告与财务补充资料，可用于确认政策、销量定义和收入类别。第二层是同行评议的耐用品与平台经济学文献，可用于确立一般机制。第三层是针对日本电子游戏市场的结构估计工作论文，可提供行业特定但依赖模型的反事实结果。第四层是本文的说明性模型与校准，用于展示条件和数量级，不用于宣称索尼的真实参数。
+
+关于“真实盘算”，本文仅作激励相容意义上的推断：若某项收益是平台在数字独占下可获得、在实体和二手渠道下难以获得的，它就应进入理性决策者的目标函数；但除非有内部文件，不能断言它是管理层公开或主观上的首要动机。
+
+% =========================================================
+\chapter{游戏光盘究竟是什么资产}
+% =========================================================
+
+\section{非竞争性内容与竞争性凭证的组合}
+
+数字游戏代码具有非竞争性：一个玩家运行代码，通常不会在技术上减少另一个玩家运行相同代码的能力。开发完成后，额外复制和网络交付的边际成本远低于研发、制作、营销与平台建设的固定成本。知识产权和技术访问控制因而创造了可收费的稀缺性。
+
+实体光盘则把这种非竞争性内容封装进一个可占有、可排他、可转让的物理对象。对许多主机游戏而言，光盘不仅可能承载安装数据，也充当运行时认证或所有权凭证；具体作品对补丁、额外下载和服务器的依赖程度不同。经济上更准确的说法不是“玩家拥有代码本身”，而是“玩家占有一个能够触发或证明合法访问权的可转让载体”。
+
+\begin{definitionbox}[承载式数字权利]
+本文把实体游戏盘称为\textbf{承载式数字权利（bearer-like digital entitlement）}：权利所对应的内容是数字的，但谁能行使该权利主要由谁占有物理载体决定。其关键约束是“一份载体在同一时点通常只能支持一名持有人行使完整访问权”，而不是“一次首售永久服务任意数量的同时用户”。
+\end{definitionbox}
+
+这一区分决定了二手交易与盗版的经济差异。盗版增加可同时使用的未经授权副本；合法二手转让通常使卖方失去光盘和相应访问能力，只改变权利在时间上的配置。厂商确实不会自动获得每次转售的现金流，但这并不意味着转售对一手价格和一手需求没有影响。
+
+\section{与其他二手商品的差别}
+
+\begin{table}[H]
+\centering
+\caption{游戏光盘与其他资产的经济属性比较}
+\label{tab:assetcomparison}
+\small
+\begin{tabularx}{\textwidth}{L{2.7cm} C{1.7cm} C{1.8cm} C{1.9cm} C{1.8cm} Y}
+\toprule
+资产 & 物理磨损 & 内容边际复制成本 & 转让是否自然发生 & 二手质量不确定性 & 主要稀缺来源\\
+\midrule
+汽车 & 高 & 不适用 & 是 & 高，存在“柠檬”问题 & 物理耐用品及生产成本\\
+纸质书 & 中低 & 印刷成本为正 & 是 & 较低 & 物理副本与版权\\
+实体游戏盘 & 很低，但可刮损 & 代码复制成本近零 & 是，凭占有转让 & 通常较低；特典码、包装和盘况例外 & 合法访问凭证、平台兼容和版权\\
+账号绑定数字版 & 无物理磨损 & 近零 & 通常被合同与架构阻止 & 几乎无 & 平台账户、许可证与DRM\\
+云游戏/订阅 & 无物理磨损 & 交付边际成本低但服务器成本持续 & 不适用 & 无 & 服务持续、带宽与订阅资格\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+游戏盘的独特性主要体现在五点。
+
+第一，\textbf{物理质量折旧很慢，消费价值折旧很快}。盘片只要可读，二手与新盘的核心代码质量接近；但游戏在发售后的注意力、剧情新鲜感、玩家社群、竞技环境和价格会快速变化。Ishihara与Ching对日本电子游戏的结构估计发现，潜在买家的消费价值从发售周到第二周大幅下降，持有者在拥有后的第一周也会出现显著价值衰减\citep{ishihara2016}。二手供给因此可能在发售后很快出现。
+
+第二，\textbf{逆向选择较弱}。汽车的卖方往往比买方更了解发动机、事故和维护质量，容易形成Akerlof意义上的“柠檬市场”\citep{akerlof1970}。实体盘的主要功能更容易检验，故盘况以外的信息不对称较小。这使二手盘交易成本较低、价格更透明，也使其对新盘的替代更直接。
+
+第三，\textbf{转售是一种退出与保险}。玩家在购买前并不知道自己是否喜欢、是否能通关、是否会很快失去兴趣。可转售性把一部分错误购买风险转化为可回收残值，因此即使最终没有出售，选择权本身也有价值。
+
+第四，\textbf{二手玩家仍可能产生互补收入和网络外部性}。DLC、虚拟道具、订阅、广告、联机活跃度和朋友网络都可能使一个未购买新盘的玩家仍对平台或发行商有经济价值。索尼2025财年的追加内容与网络服务收入规模说明，首售并非生态系统唯一现金流；但这些总量不能直接识别每名二手玩家的边际贡献\citep{sonyfy25}。
+
+第五，\textbf{数字版不是简单的“无塑料同款”}。数字版有即时下载、免换盘、远程管理、预载等便利，也有账号锁定、商店依赖、不可转让和长期访问不确定性。格式效用是一个属性束，转售只是其中最重要的差异之一。
+
+\section{物理盘为何像一本书，又为何不像一本书}
+
+实体游戏盘与书一样，在多数承认合法实体副本权利耗尽的法域中，允许副本在不同持有人之间转移，版权人通常无须逐笔批准。但游戏盘的价值更依赖平台、固件、补丁、服务器和账号系统。一本书即使出版社消失仍可阅读；某些游戏即使光盘完好，也可能因服务器、在线验证或缺失补丁而无法完整运行。因此，光盘不是绝对永久的所有权，而是比账号绑定许可证更强的一组占有、转让和离线选择权。
+
+美国ReDigi案说明，纯数字文件的“转售”往往涉及在新设备上制作新副本，因而触及复制权；美国第二巡回上诉法院未将首次销售原则扩展到该数字迁移流程\citep{redigi2018}。欧盟在UsedSoft案中对永久软件许可证的耗尽采取了更开放立场，但Tom Kabinet案又拒绝把同样逻辑一般化到电子书\citep{usedsoft2012,tomkabinet2019}。这些差异表明，数字转让并非技术上不可能，而是法律、合同与系统设计共同选择了何种“权利容器”。
+
+\section{不同游戏类型的二手经济并不相同}
+
+\begin{table}[H]
+\centering
+\caption{游戏类型与二手市场机制的异质性}
+\label{tab:heterogeneity}
+\begin{tabularx}{\textwidth}{L{3.0cm} L{3.0cm} L{3.0cm} Y}
+\toprule
+类型 & 转售期权价值 & 二手替代强度 & 其他重要机制\\
+\midrule
+短流程单机叙事 & 高：通关后持有价值快速下降 & 高：二手盘可快速回流 & 剧透和新鲜度折旧快，首发玩家对退出权敏感\\
+常青单机/收藏型作品 & 中高：残值与收藏价值较稳定 & 中等 & 长期保存、包装和版本稀缺性重要\\
+年货体育/授权作品 & 可能较低：新作发布后旧作迅速贬值 & 中等至高但窗口短 & 服务器、名单更新和许可期限缩短寿命\\
+多人联机/服务型游戏 & 盘本身残值不一定高 & 对首售替代不一 & 二手玩家可增强网络效应并购买追加内容\\
+低价独立与小众作品 & 绝对转售价值低 & 通常低 & 实体小批量固定成本高，数字分发可显著促进进入\\
+豪华版/限量版 & 高且可能升值 & 核心软件替代与收藏品市场分离 & 实体物料本身成为独立消费品\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+平台统一取消实体盘会节省共同固定成本，却也放弃按作品类型选择最优格式的能力。一个高固定成本的全球光盘供应链可能使“只为少数作品保留实体”在私人上不经济；但从社会角度，是否允许第三方小批量生产、外置光驱或收藏版渠道，是不同于“是否维持主流实体盘”的设计问题。
+
+% =========================================================
+\chapter{文献：二手市场为何既伤害又帮助生产者}
+% =========================================================
+
+\section{耐用品垄断与时间一致性}
+
+耐用品会在今天的销售与明天的销售之间制造内生竞争。Coase指出，无法承诺未来价格的耐用品垄断者会受到消费者等待和未来降价预期的约束\citep{coase1972}；Bulow、Liebowitz、Rust等工作进一步研究了耐用性、市场结构、存量和动态均衡\citep{bulow1982,liebowitz1982,rust1985}。数字游戏虽然没有机械磨损，却具有可重复使用和跨期消费属性，且平台能够通过折扣、订阅、版本升级和服务终止改变未来价值。
+
+二手存量使跨期问题更复杂：今天售出的一份实体盘可能在未来成为新盘的竞争品。但今天的买家也会把未来转售价纳入当前支付意愿。耐用品厂商面对的不是单纯的“销售一次、被使用多次”，而是一个由新售价格、未来价格、转售价格、持有价值和交易成本共同决定的动态均衡。
+
+\section{前售市场效应与二手挤出}
+
+二手市场文献通常区分两种机制：
+\begin{enumerate}
+  \item \textbf{前售市场效应（forward-或foremarket effect）：}预期残值提高新商品的当前价值，厂商可通过更高的一手价格或更多的一手销量获得其中一部分；
+  \item \textbf{二手挤出（cannibalization）：}旧品存量降低部分消费者购买新品的必要性，迫使新品降价或减少销量。
+\end{enumerate}
+
+Anderson与Ginsburgh说明二手市场可以成为价格歧视与消费者自我选择的一部分\citep{anderson1994}；Hendel与Lizzeri讨论生产者干预二手市场的动机\citep{hendel1999}；Stolyarov则刻画了异质消费者之间二手耐用品周转的均衡\citep{stolyarov2002}。这些理论共同反对一个过度简化的命题：二手交易金额没有流入生产者账户，因而其对生产者的价值必为零。
+
+Chen、Esteban与Shum建立了带二手交易成本的动态耐用品寡头模型，并用美国汽车数据校准。他们的基准结果中，开放二手市场使新车生产商利润下降35\%；但在旧品存量较小、产品耐用性较低、厂商数较少或生产者能承诺未来产量的反事实中，开放二手市场更可能有利可图\citep{chen2013}。这项结果的重要性不在于把35\%移植到游戏，而在于证明净效应取决于存量、耐用性、竞争与承诺条件。
+
+\section{电子游戏市场的结构估计}
+
+Ishihara与Ching收集日本电子游戏的新旧价格、销量和库存数据，估计消费者买入、持有和卖出的动态结构模型。其修订版工作论文报告：若取消二手市场而发行商不调整价格，发行商利润约增加2\%，消费者剩余下降19\%；若发行商重新选择最优价格，模型中的新游戏价格明显下降，发行商利润和消费者剩余均上升，幅度分别为78\%和141\%\citep{ishihara2016}。
+
+这组看似反常的结果有三层含义。第一，取消转售会损害消费者的资产价值，因此同价政策会降低剩余。第二，二手竞争可能使发行商在基准市场中把新盘价格维持在并非无二手市场时的最优点；取消后若大幅降价，更多低估值消费者可以购买新游戏。第三，结论高度依赖结构模型、样本时期、价格重优化和市场制度，不能被解释为“禁二手必然双赢”。恰恰相反，它说明\textbf{价格是否补偿转售权损失}是福利判断的关键变量。
+
+\section{信息商品的共享与平台治理}
+
+Varian讨论了信息商品在购买、共享与租赁之间的选择，指出共享既可能减少副本销量，也可能扩大愿意支付群体或被生产者通过定价内生化\citep{varian2000}。电子游戏平台还具有多边市场特征：平台连接玩家、发行商、开发者、广告商、支付服务与零售商，价格结构会跨市场内部化网络外部性\citep{rochet2003,armstrong2006,hagiu2015}。
+
+对单一发行商而言，核心问题可能是某个作品的新售收入；对索尼而言，还包括硬件、商店分发、第三方授权、订阅、追加内容、广告、用户留存和开发者生态。平台可能愿意牺牲某一侧的交易，以增强另一侧的控制或利润。反之，一个通过二手盘进入生态的低支付意愿玩家，仍可能提高联机网络价值、购买DLC或影响朋友购买。因而平台层面的最优格式不等于单个游戏的最优格式。
+
+\begin{findingbox}[文献共识，而非结论共识]
+经济学文献的共识不是“二手市场有利”或“二手市场有害”，而是必须同时建模残值资本化、旧品存量、交易成本、价格调整、互补品、平台外部性和市场结构。任何只保留其中一个箭头的论证，都会系统性偏误。
+\end{findingbox}
+
+% =========================================================
+\chapter{消费者模型：可转售性是一项期权}
+% =========================================================
+
+\section{基本设定}
+
+消费者$i$在时点0购买一款游戏，基础消费价值为$v_i$。实体版价格为$p_P$，数字版价格为$p_D$。购买后，消费者在未来时点$T$拥有继续持有的主观价值$K_i$。若持有实体版，还可以按随机二手价格$S_T$出售，并支付交易、搜索、运输与平台摩擦$\tau_i$。折现因子为$\beta_i\in(0,1]$。
+
+把数字版相对于实体版的即时便利写为$c_i$，把数字锁定、不可转让、撤回或长期访问风险的确定性等价损失写为$\ell_i$；把实体版的收藏、出借、展示和占有价值减去换盘、存储等不便写为$o_i$。则两种格式的净效用可写为
+\begin{align}
+U_{iP}&=v_i-p_P+o_i+\beta_i\E\bigl[\max\{K_i,S_T-\tau_i\}\bigr],\label{eq:up}\\
+U_{iD}&=v_i-p_D+c_i-\ell_i+\beta_i K_i.\label{eq:ud}
+\end{align}
+
+实体版相对数字版的净属性溢价是
+\begin{equation}
+z_i=\underbrace{\beta_i\E\bigl[(S_T-\tau_i-K_i)^+\bigr]}_{\Omega_i:\,\text{转售期权价值}}+o_i-c_i+\ell_i,
+\label{eq:zi}
+\end{equation}
+其中$(x)^+=\max\{x,0\}$。$\Omega_i$不是简单的预期转售价，而是“出售比继续持有更有利”时才被行使的期权价值。
+
+\begin{proposition}[转售期权资本化]
+在其他条件不变时，可转售实体版相对于不可转让数字版的最高可接受价差等于$z_i$。其中$\Omega_i\geq 0$；它随未来二手价格分布的一阶随机占优而上升，随交易成本$\tau_i$和继续持有价值$K_i$上升而下降。
+\end{proposition}
+
+\begin{proof}
+由式\eqref{eq:up}与\eqref{eq:ud}，消费者选择实体版当且仅当
+\[
+U_{iP}-U_{iD}=p_D-p_P+z_i\geq 0,
+\]
+即$p_P-p_D\leq z_i$。又因$(S_T-\tau_i-K_i)^+\geq0$，故$\Omega_i\geq0$。正部函数对$S_T$单调递增、对$\tau_i$与$K_i$单调递减，期望保持该单调性。
+\end{proof}
+
+这一命题解释了为何“最终没有卖掉”不意味着转售权没有价值。一个人购买保险后未发生事故，不能据此说保险在购买时没有价值；同理，转售权为不喜欢、提前通关、搬家或现金紧张等状态提供退出。
+
+\section{同价数字版的转化缺口}
+
+为隔离机制，先把数字版便利与实体版其他属性归一化为零，令所有目标消费者具有相同净转售溢价$z>0$，基础估值$v$的累积分布为$F(v)$。在只有实体版且价格为$p$时，购买需求为
+\begin{equation}
+D_P(p)=1-F(p-z).
+\label{eq:dp}
+\end{equation}
+实体版被取消、数字版维持相同价格$p$时，需求变为
+\begin{equation}
+D_D(p)=1-F(p).
+\label{eq:dd}
+\end{equation}
+因此，原有实体需求的同价数字转化率为
+\begin{equation}
+\kappa(p,z)=\frac{1-F(p)}{1-F(p-z)}<1,
+\label{eq:kappa}
+\end{equation}
+只要$z>0$且区间$[p-z,p)$上存在正密度。要在这个同质化基准中保持原需求，数字价格必须满足
+\begin{equation}
+p_D=p_P-z.
+\label{eq:compprice}
+\end{equation}
+
+\begin{proposition}[同价不是同一经济价格]
+对净转售溢价为正的消费者，取消实体版而维持数字版标价不变，等价于提高其有效价格$z$。式\eqref{eq:kappa}给出的转化率严格小于1；降价、退款、订阅、跨设备权利或额外便利只有在总价值上至少补偿$z$，才能恢复原需求。
+\end{proposition}
+
+\begin{proof}
+实体版购买条件为$v\geq p-z$，数字版同价购买条件为$v\geq p$。集合$[p-z,p)$中的消费者原先购买实体版、取消后退出，故需求下降。令数字价格为$p-z$即可恢复相同阈值。
+\end{proof}
+
+\section{一个说明性校准}
+
+令$v\sim U[0,100]$，标价$p=70$。则
+\begin{equation}
+\kappa(70,z)=\frac{100-70}{100-70+z}=\frac{30}{30+z}.
+\label{eq:uniformkappa}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{不同净转售溢价下的同价数字转化率（说明性校准）}
+\label{tab:conversion}
+\begin{tabular}{lrrrrrr}
+\toprule
+净转售溢价$z$ & 0 & 5 & 10 & 15 & 20 & 25\\
+\midrule
+同价转化率$\kappa$ & 100.0\% & 85.7\% & 75.0\% & 66.7\% & 60.0\% & 54.5\%\\
+维持需求所需价格 & 70 & 65 & 60 & 55 & 50 & 45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=7.2cm,
+  xlabel={净转售溢价 $z$（估值指数）},
+  ylabel={同价数字转化率 $\kappa$},
+  xmin=0,xmax=30,ymin=0.45,ymax=1.03,
+  grid=major,
+  ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+  yticklabels={50\%,60\%,70\%,80\%,90\%,100\%},
+  line width=1.4pt,
+  every axis plot/.append style={LogicColor}
+]
+\addplot[domain=0:30,samples=180]{30/(30+x)};
+\addplot[only marks,mark=*,mark size=2.2pt] coordinates {(5,0.8571429) (10,0.75) (15,0.6666667) (20,0.6) (25,0.5454545)};
+\end{axis}
+\end{tikzpicture}
+\caption{标价70、估值上限100时，可转售溢价与同价数字转化率}
+\label{fig:conversion}
+\end{figure}
+
+这个校准不声称实际$z$等于任何具体数字。它的用途是把争论从“玩家会不会买”改写成可测量问题：当前实体买家的净转售溢价分布是什么？数字便利能抵消多少？价格会降多少？只有这些参数才能决定转化。
+
+\section{异质性与格式选择}
+
+现实中$z_i$可能为正也可能为负。重视即时下载、家庭共享设置、远程访问或免换盘的消费者可能偏好数字版；重视收藏、转让、借用、保存或退出权的消费者可能偏好实体版。在两种格式都存在时，消费者$i$选择实体版的条件是
+\begin{equation}
+z_i\geq p_P-p_D.
+\label{eq:formatchoice}
+\end{equation}
+
+取消实体版后的损失主要集中在原先满足式\eqref{eq:formatchoice}的人群，而不是整个玩家群体。用全体销量的数字比例代替这一条件分布，会低估选择集变化带来的退出。
+
+若$z$服从边际分布$H$，基础估值与格式属性允许相关，则实体版需求应写为
+\begin{equation}
+D_P(p)=\int \left[1-F_{V\mid Z}(p-z\mid z)\right]\dd H(z),
+\label{eq:heterodemand}
+\end{equation}
+其中$F_{V\mid Z}$是$v$在给定$z$时的条件分布；只有在$v$与$z$独立时，它才简化为$\int[1-F(p-z)]\dd H(z)$。同价数字需求为$1-F_V(p)$。实际转化取决于$(v,z)$的联合分布，并可能与收入、年龄、网络质量、地区、游戏类型和收藏偏好相关。
+
+\section{预算约束与以旧换新}
+
+转售还可能通过财富动态而非单期支付意愿发挥作用。令消费者在$t$期的可用游戏预算为$b_{it}$，上一份实体盘的净出售收入为$R_{i,t-1}$，则
+\begin{equation}
+b_{it}=y_{it}+R_{i,t-1}+s_{it},
+\label{eq:budget}
+\end{equation}
+其中$y_{it}$为当期可支配资金，$s_{it}$为其他储蓄。若平台取消可转售性，$R_{i,t-1}=0$，一些消费者即使长期估值高于价格，也可能因短期现金约束无法购买新作。零售商的以旧换新积分把二手市场变成一种低摩擦的循环融资机制。
+
+这一渠道与式\eqref{eq:zi}不同：前者提高购买的可行性，后者提高购买的净价值。两者均意味着“二手交易额没有直接付给发行商”不足以推断二手市场对一手销售无贡献。
+
+% =========================================================
+\chapter{生产者模型：资本化与挤出之间的门槛}
+% =========================================================
+
+\section{一个局部线性约化模型}
+
+令$m\in[0,1]$表示可转售渠道的有效程度：$m=0$对应不可转让数字许可证，$m=1$对应低摩擦实体二手市场。假定可转售性带来的平均支付意愿增量为$\alpha m$，需求对有效价格的斜率为$B>0$；与此同时，二手存量对新售的直接替代为$\gamma m$。新售需求写为
+\begin{equation}
+Q_N(p,m)=A-B[p-\alpha m]-\gamma m
+       =A-Bp+\underbrace{(B\alpha-\gamma)}_{\eta}m.
+\label{eq:reduceddemand}
+\end{equation}
+
+$B\alpha$是转售价值资本化带来的一手需求增量，$\gamma$是二手供给挤出的等价销量损失，净效应为$\eta=B\alpha-\gamma$。
+
+\begin{proposition}[二手市场对一手需求的符号不确定]
+在式\eqref{eq:reduceddemand}下，可转售性提高一手需求当且仅当$B\alpha>\gamma$；降低一手需求当且仅当$B\alpha<\gamma$。不存在仅凭“二手交易不向厂商付费”即可确定的符号。
+\end{proposition}
+
+这个门槛有清晰的经验含义：需求越有弹性、预期残值越高、交易越便利，前售效应越强；二手库存越快形成、二手与新盘越接近、后续消费者越愿意等待，挤出越强。
+
+\section{定价、利润与渠道成本}
+
+设每份新售的边际物理与服务成本为$c$，每名新购用户带来的预期互补贡献为$a$。把互补贡献视为负的有效边际成本，令$\tilde c=c-a$。维持可转售/实体渠道的成本为$F(m)$。生产者选择价格以最大化
+\begin{equation}
+\pi(p,m)=(p-\tilde c)Q_N(p,m)-F(m).
+\label{eq:profit}
+\end{equation}
+在线性需求内点解下，最优价格、销量与利润分别为
+\begin{align}
+p^*(m)&=\frac{A+\eta m+B\tilde c}{2B},\label{eq:pstar}\\
+Q^*(m)&=\frac{A+\eta m-B\tilde c}{2},\label{eq:qstar}\\
+\pi^*(m)&=\frac{(A+\eta m-B\tilde c)^2}{4B}-F(m).\label{eq:pistar}
+\end{align}
+于是
+\begin{equation}
+\frac{\dd\pi^*}{\dd m}=\frac{\eta Q^*(m)}{B}-F'(m).
+\label{eq:profitderivative}
+\end{equation}
+
+即使$\eta>0$，实体或转售渠道的固定与治理成本仍可能使数字化更有利；即使$\eta<0$，二手玩家的互补收入、网络效应或零售发现价值也可能抵消挤出。式\eqref{eq:profitderivative}把“需求效应”和“渠道成本效应”分开，避免把两者混为一谈。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.83\textwidth,height=7.3cm,
+  xlabel={平均转售资本化 $\alpha$（令$B=1$）},
+  ylabel={一手需求净效应 $\eta=\alpha-\gamma$},
+  xmin=0,xmax=30,ymin=-26,ymax=26,
+  axis lines=middle,
+  grid=major,
+  legend style={at={(0.98,0.04)},anchor=south east,fill=white,draw=none},
+  line width=1.25pt
+]
+\addplot[LogicColor,domain=0:30]{x-5};
+\addlegendentry{$\gamma=5$}
+\addplot[DefColor,domain=0:30]{x-15};
+\addlegendentry{$\gamma=15$}
+\addplot[WarnColor,domain=0:30]{x-25};
+\addlegendentry{$\gamma=25$}
+\end{axis}
+\end{tikzpicture}
+\caption{转售资本化与二手挤出的门槛：零线上方为一手需求净增加}
+\label{fig:threshold}
+\end{figure}
+
+\section{把二手玩家的互补收入纳入}
+
+若一份新盘在其生命周期中平均产生$\lambda(m)$名后续合法持有人，平台从每名活跃玩家获得互补贡献$a_U$，则利润更完整地写为
+\begin{equation}
+\pi=(p-c+a_N)Q_N+a_U\lambda(m)Q_N-F(m).
+\label{eq:complementprofit}
+\end{equation}
+
+对发行商而言，$a_U$可能来自DLC和账号服务；对平台而言，还可能来自订阅、广告、支付、在线网络与硬件生态。二手转让是否增加总活跃人数取决于卖方是否退出、买方是否原本会购买新作，以及一份盘的周转频率。即使二手交易完全挤出一份未来新售，若新持有者的互补支出和网络贡献较高，平台损失也小于“少卖一份标价”的表面金额。
+
+相反，对主要依赖一次性完整游戏收入、几乎没有互补消费的短流程单机作品，二手挤出更可能占主导。故索尼平台层面和第三方发行商层面的利益并不一致。
+
+\section{二手市场作为跨期价格歧视}
+
+实体首发加二手流通形成一种去中心化的跨期分层：高估值、重视首发和新鲜度的消费者购买新盘；通关后出售；低估值或愿意等待的消费者购买二手盘。首发买家支付的毛价格较高，但净成本因残值而降低。发行商虽不从第二次交易直接收费，却可通过首发价格资本化一部分未来残值。
+
+这一安排可能比单一高价扩大覆盖，也可能比发行商自己降价更难控制。数字独占让平台可以用限时促销、订阅、分层版本和租赁重建价格歧视；问题在于平台是否有激励把节约和控制收益转化为更低的边际访问价格。若没有，取消二手只会移除一个低价层级。
+
+\section{何时“转售促进首购”命题最强}
+
+“可回血预期促进高价一手盘购买”的命题在以下条件下最强：
+\begin{itemize}
+  \item 游戏通关或失去兴趣后继续持有价值低，而发售初期二手价格较高；
+  \item 交易成本低、价格透明、零售商提供即时回购或店内积分；
+  \item 一手购买者预算受约束，旧盘出售直接资助新作；
+  \item 新盘与数字版标价接近，而数字版不可退款、不可转让；
+  \item 二手盘回流相对慢，或后续新盘已通过降价进入不同消费者群体；
+  \item 平台能从后续持有人获得追加内容与网络收益。
+\end{itemize}
+
+它在以下条件下较弱：二手盘在首发后迅速大量回流；新盘与二手盘几乎完全同质；发行商缺少互补收入；数字版便利价值很高；或数字版通过显著降价、订阅、退款和跨设备权益充分补偿了转售权。
+
+% =========================================================
+\chapter{索尼为何可能选择数字独占：平台的私人计算}
+% =========================================================
+
+\section{首先是规模门槛，而不只是二手盘}
+
+实体渠道包含大量不随单份销量同比例下降的成本：母盘与认证流程、光盘压制和包装能力、区域版本、渠道预测、库存、运输、退货、零售结算、盗损管理以及与硬件光驱的长期兼容。令实体渠道固定成本为$F_P$，每份贡献毛利为$\mu_P$，销量为$Q_P$，则渠道可持续条件为
+\begin{equation}
+Q_P\mu_P\geq F_P.
+\label{eq:fixedthreshold}
+\end{equation}
+当数字比例上升、实体销量下降时，单位平均固定成本$F_P/Q_P$会非线性上升。即使仍有一批对实体盘支付意愿很高的消费者，全球标准化供应链也可能跨过最小经济规模门槛。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,height=7.1cm,
+  xlabel={实体渠道销量指数 $Q_P$},
+  ylabel={单位渠道成本 $c_P+F_P/Q_P$},
+  xmin=5,xmax=100,ymin=5,ymax=48,
+  grid=major,
+  legend style={draw=none,fill=white,at={(0.98,0.95)},anchor=north east},
+  line width=1.35pt
+]
+\addplot[LogicColor,domain=5:100,samples=180]{5+200/x};
+\addlegendentry{$c_P=5,\ F_P=200$}
+\addplot[DefColor,dashed,domain=5:100]{12};
+\addlegendentry{示意性单位贡献上限}
+\end{axis}
+\end{tikzpicture}
+\caption{实体销量下降时，固定成本摊薄失败会产生渠道退出门槛}
+\label{fig:fixedcost}
+\end{figure}
+
+索尼FY2020至FY2025的年度完整游戏数字下载比例从65\%单调升至78\%，但增幅并不平滑，季度比例也有波动。把各年官方完整游戏总单位数与四舍五入后的年度数字比例相结合，可得非数字完整游戏单位的粗略量级由FY2020约1.186亿份降至FY2025约6990万份，约下降41\%\citep{sonyfy20,sonyfy21,sonyfy22,sonyfy23,sonyfy24,sonyfy25}。这支持实体渠道绝对规模收缩的方向性判断，但并不是零售光盘出货的精确序列：数字比例经过取整，总单位数包含捆绑软件，且各年可能存在分类调整。因此，这些公开数据不能单独测算式\eqref{eq:fixedthreshold}中的固定成本或边际贡献。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.84\textwidth,height=7.2cm,
+  xlabel={财年},ylabel={完整游戏数字下载比例},
+  symbolic x coords={FY20,FY21,FY22,FY23,FY24,FY25},
+  xtick=data,
+  ymin=0.60,ymax=0.82,
+  ytick={0.60,0.65,0.70,0.75,0.80},
+  yticklabels={60\%,65\%,70\%,75\%,80\%},
+  grid=major,
+  line width=1.5pt
+]
+\addplot[LogicColor,mark=*,mark size=2.4pt] coordinates {
+(FY20,0.65) (FY21,0.66) (FY22,0.67) (FY23,0.70) (FY24,0.76) (FY25,0.78)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{PlayStation完整游戏数字下载比例，FY2020--FY2025}
+\label{fig:digitalshare}
+\end{figure}
+
+\section{纵向一体化平台的六类私人收益}
+
+索尼不是只卖某一款游戏的发行商。它同时经营主机平台、数字商店、支付与账户系统、订阅、硬件、第一方内容，并向第三方发行商提供认证和分发。数字独占因而可能产生六类私人收益。
+
+\subsection{真实资源与运营成本节约}
+
+数字交付减少光盘、盒装、印刷、运输、库存、退货和缺货风险，也减少不同地区批次预测错误。数字交付仍有带宽、存储、支付欺诈、客服和服务器成本，但增量复制与全球调度通常更灵活。若实体渠道已接近规模门槛，节约的主要部分可能来自固定系统退出，而非每张盘的几美元材料。
+
+\subsection{零售与分发利润的内部化}
+
+实体渠道把部分零售毛利、库存风险和消费者关系留给独立零售商；数字商店使平台更直接地掌握交易、支付和促销。对于第一方作品，索尼可同时获得内容利润与商店利润；对于第三方作品，它至少能更完整地控制平台内数字交易的收费结构。具体费率和会计确认方式属于非公开合同，本文不作数值假定。
+
+\subsection{价格结构与版本治理}
+
+数字渠道便于实施时间折扣、豪华版、季票、捆绑、订阅目录、免费试玩、区域定价与交叉促销，也更容易阻止不同价格层级之间的转售套利。禁止转让使平台拥有更强的市场分割能力。价格歧视有时能扩大销量并覆盖固定成本，也可能只是把剩余从买方转移到具有市场势力的卖方；福利符号取决于总产出是否增加。
+
+\subsection{数据、留存与账户锁定}
+
+数字交易把购买历史、支付关系、游玩和促销响应集中到平台账户。数据可以改善推荐、反欺诈和需求预测，也会提高转换成本和平台对用户关系的控制。一个不可转让的游戏库会使离开平台的机会成本随时间累积，这是典型的锁定效应\citep{farrell2007}。
+
+\subsection{硬件架构的选择权}
+
+停止为新作制作光盘并不立即消除既有实体游戏的兼容需求，但会提高未来主机采用无光驱、可选外置光驱或更简化硬件架构的选择价值。该收益包括物料、空间、可靠性、供应链和产品分层，但其实际规模取决于未来硬件设计，不能从本次公告直接观察。
+
+\subsection{削弱二手与库存竞争}
+
+数字独占阻止实体副本在玩家和零售商之间周转，也减少零售商通过清仓、跨区套利和二手定价对官方商店价格形成的外部约束。平台可把更多交易纳入可收费、可追踪的首售或订阅体系。对平台而言，这是租金与控制收益；对总福利而言，其中只有降低真实交易成本、提高产出或创新的部分是净收益，单纯从玩家或零售商转移的金额不是。
+
+\section{平台也承担私人损失}
+
+数字化并非没有商业代价：
+\begin{itemize}
+  \item 原实体买家中一部分不会在同价下转化，造成完整游戏、DLC、订阅和网络活跃度损失；
+  \item 收藏版、礼品、家庭借用、带宽受限和现金交易需求可能流向竞争平台、旧游戏、PC或不购买；
+  \item 零售商减少展示和硬件推广后，平台可能失去线下发现、分期、回购与礼品卡网络；
+  \item 对数字权利的不信任会降低长期支付意愿，并提高监管、声誉与反垄断风险；
+  \item 大规模下载和长期库维护增加存储、CDN、账户安全与客户支持要求；
+  \item 统一规则可能压缩第三方发行商按作品选择实体渠道的自由，影响内容供给与平台吸引力。
+\end{itemize}
+
+\section{一个平台盈亏分解}
+
+把从实体与可转售体系转向数字独占的私人净收益写为
+\begin{align}
+G_S &\equiv C_{\mathrm{disc}}+M_{\mathrm{store}}+V_{\mathrm{price}}+V_{\mathrm{data}}
+      +V_{\mathrm{hardware}}+V_{\mathrm{control}}, \notag\\
+L_S &\equiv L_{\mathrm{demand}}+L_{\mathrm{ecosystem}}+L_{\mathrm{retail}}
+      +L_{\mathrm{trust}}+L_{\mathrm{risk}}, \notag\\
+\Delta\Pi_S &=G_S-L_S.
+\label{eq:sonycalculus}
+\end{align}
+
+其中，$C_{\mathrm{disc}}$是实体渠道真实成本节约，$M_{\mathrm{store}}$是商店与分发利润内部化，$V_{\mathrm{control}}$包括消除二手与外部零售约束的控制价值；$L_{\mathrm{demand}}$是同价转化不足，$L_{\mathrm{ecosystem}}$是活跃用户和互补收入损失。索尼选择数字独占的必要条件是$\Delta\Pi_S>0$，但这不是社会福利增加的充分条件。
+
+\begin{table}[H]
+\centering
+\caption{数字独占对索尼的可能私人影响与社会对应项}
+\label{tab:private-social}
+\small
+\begin{tabularx}{\textwidth}{L{3.1cm}Y Y}
+\toprule
+项目 & 对索尼的私人含义 & 对社会福利的含义\\
+\midrule
+制造与物流节约 & 正 & 真实资源节约，通常为正\\
+数字商店内部化 & 正 & 若只是从零售商转移利润，近似中性；若降低成本或改善服务，则为正\\
+取消二手交易 & 可能正 & 可能改善固定成本回收，也可能降低配置效率与竞争，符号不定\\
+更强价格歧视 & 通常正 & 若扩大覆盖可为正；若只提高平均支付而不增产出，主要是转移\\
+账户与数据锁定 & 正 & 推荐和安全收益为正；转换成本与隐私、市场势力损失为负\\
+未来无光驱硬件 & 正 & 物料与可靠性节约为正；兼容、保存和选择损失为负\\
+需求退出 & 负 & 通常降低静态总剩余和网络效应\\
+创新资金增加 & 可能正 & 只有增量利润实际转化为更多或更好作品时才形成动态收益\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{同价转化不足需要多大的单位利润提升}
+
+忽略固定成本和二手玩家互补收入，设实体体系每名原始买家的单位贡献为$\mu_P$，数字体系每名转化买家的单位贡献为$\mu_D$。数字独占维持利润的条件是
+\begin{equation}
+\kappa\mu_D\geq\mu_P,
+\qquad
+\frac{\mu_D}{\mu_P}\geq\frac{1}{\kappa}.
+\label{eq:marginthreshold}
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{同价转化率下降时所需的数字单位贡献倍数}
+\label{tab:marginmultiplier}
+\begin{tabular}{rrrrrr}
+\toprule
+净转售溢价$z$ & 5 & 10 & 15 & 20 & 25\\
+\midrule
+同价转化率$\kappa$ & 85.7\% & 75.0\% & 66.7\% & 60.0\% & 54.5\%\\
+所需$\mu_D/\mu_P$ & 1.17 & 1.33 & 1.50 & 1.67 & 1.83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+实体固定成本节约会降低这一门槛，数字零售内部化会提高$\mu_D$；但若实体盘在生命周期中带来多名DLC或订阅用户，或者数字独占使部分用户离开整个平台，所需倍数会提高。表\ref{tab:marginmultiplier}说明：即使同价转化明显不足，数字独占仍可能在私人上有利，但必须有足够大的单位利润、固定成本或控制收益作为补偿。
+
+\section{“真正盘算”的排序判断}
+
+在缺乏内部数据时，最可信的排序不是精确百分比，而是机制优先级：
+
+\begin{enumerate}
+  \item \textbf{高可信度：}实体渠道规模下降导致固定成本摊薄失败，数字交付节省制造、库存和物流；
+  \item \textbf{高可信度：}数字商店让平台更完整地控制交易、促销、账户与数据，并减少二手市场的价格约束；
+  \item \textbf{中高可信度：}未来硬件无光驱化和产品分层的选择价值上升；
+  \item \textbf{中等可信度：}平台预期多数实体买家会在价格、订阅或便利调整后转化；
+  \item \textbf{无法仅凭公开资料确认：}索尼是否把消灭二手交易本身视为首要目标，以及各项收益在内部模型中的权重。
+\end{enumerate}
+
+\begin{findingbox}[对“厂商觉得亏了”的修正]
+“二手盘让多名玩家只贡献一次首售”描述了厂商看不见二次现金流的一面，却漏掉了首售价对残值的资本化、以旧换新对下一次首购的融资、二手玩家的互补收入，以及平台退出实体供应链的固定成本收益。更完整的解释是：索尼正在用需求流失换取渠道成本下降和平台控制增强；是否划算取决于二者的数量关系。
+\end{findingbox}
+
+% =========================================================
+\chapter{公开数据能说明什么，不能说明什么}
+% =========================================================
+
+\section{数字比例的趋势与选择偏差}
+
+图\ref{fig:digitalshare}显示FY2020至FY2025的数字下载比例从65\%升至78\%。该趋势与索尼公告所称“消费偏好向数字迁移”方向一致。但至少有六种因素使该比例不能被直接解释为格式偏好：
+\begin{enumerate}
+  \item 一部分游戏只有数字版，消费者没有格式选择；
+  \item 数字和实体价格、折扣时点、库存和地区可得性不同；
+  \item 统计包含主机捆绑软件；
+  \item 游戏类型构成逐年变化，独立和低价作品更多依赖数字；
+  \item 同一消费者可能按作品在两种格式间切换；
+  \item 数字比例是成交后的结果，未观察因没有合适格式而放弃购买的人。
+\end{enumerate}
+
+因此，年度比例可用于评估供应链规模和趋势，不能估计式\eqref{eq:kappa}中的$\kappa$，更不能估计式\eqref{eq:reduceddemand}中的$\alpha$和$\gamma$。
+
+\section{收入类别的会计不可比性}
+
+索尼把实体软件收入定义为第一方光盘向零售商销售的收入、第三方光盘的权利金，以及部分主机和VR捆绑软件收入；数字软件收入则是经PlayStation Store销售的第一方和第三方完整游戏下载收入\citep{sonyfy25}。这意味着实体与数字类别可能分别按批发、权利金或商店交易的不同口径确认。
+
+所以，不能用“实体收入/数字收入”直接推算实体与数字的消费者支出、单位价格或利润率。实体软件收入占比远低于实体单位占比，可能部分来自第三方光盘只确认权利金，而数字商店交易具有不同的总额或净额确认。没有合同和会计细节时，任何精确毛利结论都不可靠。
+
+\begin{table}[H]
+\centering
+\caption{Sony G\&NS FY2025部分收入类别（十亿日元）}
+\label{tab:revenuecategories}
+\begin{tabular}{lrr}
+\toprule
+类别 & FY2025收入 & 与本研究的关系\\
+\midrule
+实体软件 & 125.106 & 首售实体与第三方权利金口径，非二手交易额\\
+数字完整游戏 & 1,055.688 & PlayStation Store完整游戏下载\\
+追加内容 & 1,359.617 & 虚拟货币、道具、扩展包等互补收入\\
+网络服务 & 763.126 & PlayStation Plus与广告等，不含游戏软件收入\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+表\ref{tab:revenuecategories}最稳健的含义是：平台经济不只围绕完整游戏首售。追加内容和网络服务的规模使“每名活跃用户的生命周期价值”成为不可忽略的目标变量。它不能证明二手玩家一定高价值，但要求任何利润模型至少把互补收入作为可能项。
+
+\section{需要什么数据才能回答净效应}
+
+理想数据应以“游戏-周-地区-平台-格式”为单位，至少包括：
+\begin{itemize}
+  \item 新实体、二手实体和数字版的价格、销量、库存、缺货与折扣；
+  \item 实体盘回购价、零售价、周转时间、盘况、零售商积分与交易费用；
+  \item 游戏类型、流程时长、评分、联机依赖、DLC、版本、发行商与营销；
+  \item 用户层面的购买、出售、游玩时长、退款、订阅、追加内容与平台迁移；
+  \item 地区带宽、税制、零售覆盖、主机是否有光驱、数字礼品卡可得性；
+  \item 厂商的实体固定成本、变动成本、商店分成与第三方权利金。
+\end{itemize}
+
+\section{可行的识别策略}
+
+\subsection{匹配后的差分中的差分}
+
+比较同一或高度相似作品在不同平台、地区或时间上是否提供实体版的差异。基本模型为
+\begin{equation}
+Y_{gprt}=\alpha_g+\delta_t+\theta_p+\lambda_r+\beta(\mathrm{NoPhysical}_{gprt})+X_{gprt}'\Gamma+\varepsilon_{gprt},
+\label{eq:did}
+\end{equation}
+其中$Y$可为完整游戏销量、净收入、活跃用户或DLC支出。关键是假设取消实体版并非由未观察到的需求冲击同时驱动；需要游戏固定效应、趋势匹配和事件前检验。
+
+\subsection{库存冲击与事件研究}
+
+实体盘的意外缺货、压盘延迟或地区供应中断可提供近似外生的格式可得性变化。事件研究可以估计数字销量补偿率和总销量损失，但供应冲击可能与热门程度、物流优先级相关，必须寻找可信工具变量或自然实验。
+
+\subsection{2028年政策的断点与跨平台对照}
+
+2028年1月前后发行的作品可形成政策断点，但发布日期和作品质量并非随机，且市场会提前适应。更可靠的是把PlayStation的变化与同期仍允许实体版的其他平台、同一发行商和相似作品进行三重差分，并控制宏观数字化趋势。
+
+\subsection{动态结构模型}
+
+消费者会在购买、等待、出售、保留、订阅和退出之间动态选择，二手价格又由供需内生决定。结构模型可以估计折现、持有价值衰减、交易成本和格式偏好，再模拟不同转售规则；Ishihara与Ching的工作提供了行业先例\citep{ishihara2016}。其代价是结果依赖函数形式和识别假设，因此应与准实验结果相互验证。
+
+\subsection{平台随机试验}
+
+最有信息量的设计是选择部分作品或地区，随机开放可转让数字许可证，并在合理范围内改变转售分成、最低持有期和退款窗口。观察首发购买、转售、净收入、DLC、订阅、留存和满意度。与全平台一次性禁用相比，小规模试验能直接估计前售效应与挤出的净值。
+
+\begin{methodbox}[最关键的实证变量]
+不要只观察“二手交易额”或“数字销量”。应估计：取消转售后，原实体买家的总购买概率、平均有效价格、平台生命周期收入、作品覆盖人数、首发价格和折扣路径如何变化。只有这些结果共同进入，才能区分租金转移、真实成本节约和创新融资。
+\end{methodbox}
+
+% =========================================================
+\chapter{社会福利：什么才算更繁荣的市场}
+% =========================================================
+
+\section{一笔二手交易的静态配置收益}
+
+设当前持有人保留游戏的剩余价值为$v_s$，潜在买家的使用价值为$v_b$，交易成本为$\tau$。若没有二手交易，卖方继续持有、买方被排除；若发生转让，静态福利变化为
+\begin{equation}
+\Delta W_{\mathrm{resale}}=v_b-v_s-\tau.
+\label{eq:resalewelfare}
+\end{equation}
+自愿交易在信息充分且无外部性时通常满足$v_b-v_s\geq\tau$，所以转售把稀缺的访问凭证从低价值持有人配置给高价值使用者。成交价只是买卖双方之间的转移，不直接进入总剩余。
+
+但数字内容的边际复制成本接近零，使比较更微妙。若平台可以以边际成本$c_D$向买方提供一个新增数字许可证，同时卖方保留访问，则新增供给相对转售的静态福利优势为
+\begin{equation}
+W_{\mathrm{new\ digital}}-W_{\mathrm{resale}}=v_s+\tau-c_D.
+\label{eq:newvsresale}
+\end{equation}
+只要卖方仍有正持有价值且$c_D$很低，向两人都提供访问在技术上更有效率。这说明实体二手市场不是数字时代的第一最佳技术方案；它是面对知识产权定价、固定成本回收和平台市场势力时的一种次优配置与价格分层机制。
+
+\section{固定开发成本与知识产权的动态权衡}
+
+一款高质量游戏有开发、营销和风险资本固定成本$K$，边际复制成本却很低。开发前的动态效率要求预期收入至少覆盖$K$；开发后的静态效率则希望所有$v_i>c_D$的人都获得访问。知识产权、平台收费和价格歧视是在两者之间寻求可持续机制。
+
+二手市场可能减少首售收入，从而降低固定成本回收；也可能因残值资本化和市场分层提高首发价格、首购概率与总覆盖。数字独占可能消除二手竞争并增加可投资利润；也可能因市场势力把价格维持在高位，排除低估值用户。新增利润是否转化为更多创新并非会计恒等式，而是由竞争、项目选择、资本约束和管理激励决定。
+
+\section{平台利润与社会福利为何会分叉}
+
+把数字独占带来的平台控制租金记为$R$，真实成本节约记为$C$，需求退出造成的死重损失记为$D$，竞争和进入损失记为$E_L$，创新增益记为$I_G$。平台私人变化可能近似为
+\begin{equation}
+\Delta\Pi_S=C+R-L_{\mathrm{private}},
+\end{equation}
+而社会福利变化更接近
+\begin{equation}
+\Delta W=C+I_G-D-E_L-P_L-T,
+\label{eq:welfarechange}
+\end{equation}
+其中$P_L$为保存与权利可信度损失，$T$为新增带宽、搜索、锁定或治理成本。$R$若只是从玩家、零售商或发行商转移给平台，在总剩余中抵消；若它来自提高价格和减少交易，还会通过$D$与$E_L$降低福利。由此，$\Delta\Pi_S>0$与$\Delta W>0$可以同时成立，也可以符号相反。
+
+\begin{proposition}[私人最优与社会最优的分离]
+若数字独占的主要新增收益是平台能够排除二手与外部零售竞争所获得的租金，而真实成本节约和创新增益不足以覆盖需求退出、竞争和保存损失，则平台会选择数字独占，即使总社会福利下降。
+\end{proposition}
+
+\begin{proof}
+令$R$足够大，使$C+R>L_{\mathrm{private}}$，则$\Delta\Pi_S>0$。但$R$作为主体间转移不进入式\eqref{eq:welfarechange}，若$C+I_G<D+E_L+P_L+T$，则$\Delta W<0$。两组不等式可以同时满足。
+\end{proof}
+
+这不是对企业意图的道德指控，而是纵向一体化平台的标准激励问题。市场制度的任务不是要求企业自愿最大化社会福利，而是让竞争、可携权、透明和规则约束使私人收益尽量与社会收益一致。
+
+\section{数字独占何时可能提高总剩余}
+
+数字独占更可能提高福利的条件包括：
+\begin{itemize}
+  \item 实体渠道固定成本、库存浪费与退货损失很高，且实体需求已低于最小经济规模；
+  \item 数字版价格、订阅或退款显著补偿转售期权，取消后总覆盖不降反升；
+  \item 商店之间、平台之间和发行商之间竞争充分，平台难以把成本节约全部转化为租金；
+  \item 数字许可证提供长期离线访问、清晰期限、家庭与继承安排、停服保障和可验证备份；
+  \item 节约的资源和更高利润确实提高作品数量、质量、独立开发者进入或本地化覆盖；
+  \item 带宽、存储和支付基础设施可负担，数字分发显著降低地域进入障碍。
+\end{itemize}
+
+\section{数字独占何时可能降低总剩余}
+
+风险较高的条件包括：
+\begin{itemize}
+  \item 标价与折扣路径基本不变，消费者失去转售、退款和借用权，形成有效涨价；
+  \item 平台商店缺少竞争，独立零售只剩一次性代码销售，无法形成库存降价和二手价格发现；
+  \item 数字库不可转移、不可继承、依赖持续联网或可被单方撤回，购买信任下降；
+  \item 取消实体盘削弱跨平台竞争、第三方发行选择和小众保存，控制收益主要成为平台租金；
+  \item 对带宽不足、支付受限、现金预算或残障需求群体的排除显著；
+  \item 新增利润没有形成可观察的创新、质量或更低价格，而是被用于维持封闭生态。
+\end{itemize}
+
+\section{竞争、进入与作品多样性}
+
+实体零售与二手市场不仅提供低价，还提供独立库存、价格发现、礼品、现金支付、回购和展示。数字零售也可以有多家代码商，但若许可证必须在单一平台账户中兑换，最终访问仍由平台控制。零售竞争的深度因而从“谁卖商品”转为“谁能定义和执行许可证”。
+
+对独立开发者，数字分发降低压盘和库存固定成本，通常促进进入；对希望提供收藏版、区域小批量或长期可保存版本的发行商，统一禁盘则减少商业模式空间。更繁荣的市场不要求每款游戏都有实体版，而要求平台规则允许在成本可行时进行格式实验，并避免用一刀切规则排除具有真实支付意愿的细分市场。
+
+\section{信任与长期访问不是感情变量}
+
+购买者对许可证期限、账户封禁、停服、兼容和下架的预期会进入式\eqref{eq:zi}中的$\ell_i$。这不是“收藏情怀”的非经济噪声，而是资产质量和合同执行风险。若平台能承诺永久离线令牌、停服解锁、数据迁移和清晰退款，$\ell_i$下降，数字支付意愿上升；若规则模糊，用户会通过更低价格、减少购买或转向其他平台要求风险补偿。
+
+California AB 2426自2025年起要求数字商店在使用“购买”等表述时明确披露用户获得的是可能受限制或撤销的许可证，反映了数字权利透明度已成为市场制度问题\citep{california2024}。透明本身不能创造转让权，但能减少误售和预期错配。
+
+\section{条件性福利结论}
+
+\begin{findingbox}[不替任何一方背书的福利判断]
+停止塑料盘本身既非进步也非倒退。真正决定总剩余的是：实体渠道节约了多少真实成本；数字价格和服务是否补偿转售权；商店与平台竞争是否足以传递节约；新增利润是否转化为创新；许可证是否可信、可携与可保存。若这些条件缺失，数字独占更像一次从可转让资产到封闭服务的租金重分配；若条件满足，它可以比实体二手体系更便宜、更广泛且更高效。
+\end{findingbox}
+
+% =========================================================
+\chapter{优于“保留或禁止”的机制设计}
+% =========================================================
+
+\section{可转让数字许可证}
+
+技术上可以把数字许可证设计为“一份权利、同一时点一名有效持有人”。转让时，卖方账户的运行权被撤销，买方获得新的可验证令牌；交易可通过平台清算，避免复制和欺诈。这种机制保留实体盘的核心经济属性，却节省制造、物流和盘片磨损。
+
+其主要设计变量包括：身份验证强度、家庭共享、设备离线期、转让次数、最低持有期、地区限制、退款与争议处理。平台需要承诺转让后不保留卖方可运行副本，同时在停服时提供离线或迁移方案。
+
+\section{适度转售分成}
+
+设二手成交价为$s$，发行商或平台收取比例分成$\rho\in[0,1]$，卖方净收入为
+\begin{equation}
+R_s=(1-\rho)s-\tau.
+\label{eq:sellerproceeds}
+\end{equation}
+转售交易量$T(\rho)$通常随$\rho$上升而下降，权利方收入为
+\begin{equation}
+R_P(\rho)=\rho sT(\rho).
+\label{eq:royaltyrevenue}
+\end{equation}
+若$T$连续可微，内部最优分成满足
+\begin{equation}
+T(\rho)+\rho T'(\rho)=0.
+\label{eq:royaltyfoc}
+\end{equation}
+零分成不一定最大化权利方收入，接近100\%的分成也会摧毁卖方残值和交易量。适度分成可以让发行商参与二次现金流，同时保留前售市场效应。
+
+\begin{proposition}[禁止转售通常不是分成机制的唯一最优点]
+若转售交易量对分成有弹性，且首购支付意愿随卖方净残值上升，则提高$\rho$同时增加每笔分成、减少交易量并降低一手转售期权。平台的总收入函数可以呈倒U形，最优$\rho$可能严格位于0与1之间。
+\end{proposition}
+
+该命题不保证任何具体最优比例，但说明“厂商收不到二手钱，所以应把二手市场归零”跳过了一个可收费、可设计的连续选择集。
+
+\section{最低持有期与随时间下降的费用}
+
+首发后短期二手供给对新售挤出最强，而几个月后的转售更可能服务不同估值群体。平台可设置最低持有期$h$，或让转售费$\phi(t)$随持有时间下降：
+\begin{equation}
+\phi'(t)<0.
+\end{equation}
+这能保护首发窗口，同时保留长期退出权。代价是降低首购期权价值、增加规则复杂度，并可能鼓励等待。最优持有期应按游戏类型而异，而不是全平台统一。
+
+\section{官方回购与交易信用}
+
+平台可按动态价格回购数字许可证，向用户发放商店余额，再将许可证重新出售或直接注销。回购价构成明确的残值下限，能支持首购和预算循环；平台则控制库存、欺诈和再售节奏。若回购价过低，它只是折扣券；若规则透明且可竞争，可能接近实体零售的以旧换新功能。
+
+\section{租赁、试玩与退款}
+
+部分转售价值本质上是对错误购买、短期游玩和不确定偏好的保险。时间计费租赁、充分试玩、按游玩时长退款或短期订阅可以替代这部分功能。它们不完全替代收藏、借用与长期资产价值，但能降低$\Omega_i$中由购买风险产生的部分。
+
+\section{保留选择而非维持全套旧系统}
+
+可选外置光驱、小批量按需压盘、第三方认证收藏版、区域性实体试点和长期档案版，可以把高固定成本的主流实体渠道与有支付意愿的细分市场分开。平台不必为每款游戏维护大规模库存，却可允许专业厂商承担小批量生产和保存。
+
+\section{权利可信度与停服保障}
+
+数字许可证至少应明确：
+\begin{itemize}
+  \item 是否为永久许可证、何种情形可以撤销；
+  \item 是否可离线运行、多久需要验证；
+  \item 平台或发行商退出时是否自动发布离线令牌、无DRM补丁或托管密钥；
+  \item 账户死亡、继承、家庭成员与跨地区迁移如何处理；
+  \item 下架、版权到期和服务器关闭时的退款、替代或数据导出规则。
+\end{itemize}
+
+这些承诺降低风险溢价$\ell_i$，可能在不允许自由转售的情况下提高数字需求。它们也把保存从慈善问题转化为可定价的合同质量。
+
+\begin{table}[H]
+\centering
+\caption{替代机制的主要权衡}
+\label{tab:mechanisms}
+\small
+\begin{tabularx}{\textwidth}{L{3.0cm}Y Y Y}
+\toprule
+机制 & 保留的市场功能 & 厂商/平台收益 & 主要风险\\
+\midrule
+可转让数字许可证 & 退出、转售、低价层级 & 节省实体成本，可收清算费 & 欺诈、账户治理、复制控制\\
+转售分成 & 残值与二次流通 & 获得二次现金流 & 分成过高会杀死交易与首购期权\\
+最低持有期 & 长期退出权 & 保护首发窗口 & 规则复杂、降低首购价值\\
+官方回购 & 残值下限、预算循环 & 控制再售与商店留存 & 回购价可能缺乏竞争\\
+租赁/试玩/退款 & 错买保险、短期使用 & 精细分层、扩大覆盖 & 不替代收藏、借用与长期持有\\
+小批量实体/外置光驱 & 保存、收藏、礼品 & 把固定成本交给细分市场 & 单位成本高、规模有限\\
+停服解锁与托管 & 长期访问、信任 & 提高支付意愿、降低监管风险 & 版权协调和安全实施成本\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{实验主义路线}
+
+最稳健的政策不是预先断言某一设计普遍最优，而是建立可撤回、可比较的试点。平台可随机选择作品与地区，测试：
+\begin{enumerate}
+  \item 0\%、10\%、20\%等不同转售分成；
+  \item 0、30、90天最低持有期；
+  \item 固定回购价与市场清算价；
+  \item 退款、租赁与可转让许可证的替代关系；
+  \item 对首购、二手交易、总覆盖、DLC、订阅、留存和发行商收益的长期影响。
+\end{enumerate}
+
+评价应事先注册主要指标，并同时报告平台利润、发行商利润、消费者剩余代理、总活跃用户、作品多样性和保存可用性，避免只选择对某一方有利的指标。
+
+% =========================================================
+\chapter{综合判断与结论}
+% =========================================================
+
+\section{对核心命题的判定}
+
+本文待检验的核心命题在经济学上成立，但需要精确表述：
+
+\begin{quote}
+对一部分实体盘买家，可转售性是一项有正价值的期权，并可能通过以旧换新缓解预算约束。因此，他们接受的不是70元标价本身，而是“70元减去风险调整后的预期残值，再加上交易与持有成本”的有效价格。若取消实体盘后数字版仍按70元出售，选择集变化对这部分人等价于涨价，故不会一比一转化。
+\end{quote}
+
+这不是说所有实体玩家都会退出，也不是说数字版必须机械地减去实际二手售价。真实补偿额是式\eqref{eq:zi}中的\textbf{净期权价值}，还要扣除数字便利和实体不便。它应通过行为数据估计，而非从二手平台上选一个价格直接代入。
+
+\section{对“二手盘使厂商亏损”的判定}
+
+该说法只捕捉二手挤出，遗漏前售市场效应和平台互补收入。正确的利润问题是
+\begin{equation}
+\text{净效应}=\text{残值资本化}+\text{预算循环}+\text{互补与网络收益}-\text{二手挤出}-\text{交易与渠道成本}.
+\end{equation}
+
+净效应没有一般符号。汽车市场的结构校准可能发现生产者利润显著下降，电子游戏结构模型也可能在重新定价后发现取消二手提高利润和覆盖；这些结果并不矛盾，而是参数与制度不同\citep{chen2013,ishihara2016}。
+
+\section{对索尼经济盘算的最佳解释}
+
+公开资料支持的最佳解释是一个组合，而不是单一动机：
+\begin{enumerate}
+  \item 数字销量占比上升，使实体渠道跨过固定成本和供应链规模门槛的可能性提高；
+  \item 数字独占节省真实运营成本，并让平台内部化更多零售、数据和定价价值；
+  \item 取消二手与外部库存竞争提高平台控制和价格分割能力；
+  \item 索尼预期数字便利、促销、订阅和用户习惯足以转化大多数但非全部实体需求；
+  \item 未来硬件架构的无光驱选择权增加。
+\end{enumerate}
+
+在这五项中，“二手交易不向厂商付费”只是第三项的一部分。固定成本与平台纵向一体化更能解释为何采取\textbf{全平台、全新作、设定明确截止日}的统一政策，而不是只针对某些二手活跃作品提高数字优惠。
+
+\section{从繁荣市场角度的条件性评价}
+
+现有公开数据不足以给出确定的福利点估计。本文的条件性判断是：
+
+\begin{itemize}
+  \item 若2028年后数字完整游戏价格、退款、订阅和许可证权利明显改善，使有效价格下降；若商店和平台竞争继续约束索尼；若停服、继承、离线和保存规则可信，那么退出实体渠道可能节约大量真实成本并扩大低成本发行，净福利可以为正。
+  \item 若标价大体不变、数字库不可转让且权利脆弱；若独立零售和二手竞争消失后价格更僵硬；若新增利润主要成为平台租金而非创新，那么同价转化不足、进入与保存损失会使净福利为负。
+\end{itemize}
+
+目前最需要警惕的不是“数字”这个技术形式，而是数字独占把低边际成本与高排他控制结合起来。低复制成本本应扩大访问；若制度设计反而缩小可交易权利，市场就可能从生产效率进步转向分配与控制强化。
+
+\section{最终结论}
+
+\begin{findingbox}[结论]
+第一，二手盘是一项可转让的数字访问凭证，其残值会进入一手购买者支付意愿。取消实体盘而不改变数字版价格与权利，确实构成对转售敏感人群的有效涨价，不能假定其全量转化。
+
+第二，二手市场同时促进首购和挤出后续新售，净效应取决于参数。把二手交易简单等同于厂商损失，或把它简单等同于首售助推，均不严谨。
+
+第三，索尼的私人收益最可能来自实体渠道固定成本退出、数字零售内部化、定价与数据控制、二手与库存竞争减弱，以及未来硬件设计选择权。消灭二手交易是其中一项，而非完整解释。
+
+第四，一个更繁荣的市场不应把塑料盘本身当作目标，也不应把平台利润当作福利代理。应推动可转让或可回购的数字许可证、适度分成、退款与租赁、停服解锁、可选小批量实体渠道，并通过试验比较其对总覆盖、创新与竞争的实际后果。
+\end{findingbox}
+
+% =========================================================
+\appendix
+\chapter{模型推导与扩展}
+% =========================================================
+
+\section{转售期权的比较静态}
+
+令
+\begin{equation}
+\Omega_i=\beta_i\int_{K_i+\tau_i}^{\infty}(s-K_i-\tau_i)\dd G_i(s),
+\label{eq:optionintegral}
+\end{equation}
+其中$G_i$是未来二手价格分布。在密度$g_i$存在时，利用Leibniz法则，
+\begin{align}
+\frac{\partial\Omega_i}{\partial \tau_i}
+&=-\beta_i\left[1-G_i(K_i+\tau_i)\right]\leq0,\\
+\frac{\partial\Omega_i}{\partial K_i}
+&=-\beta_i\left[1-G_i(K_i+\tau_i)\right]\leq0,\\
+\frac{\partial\Omega_i}{\partial \beta_i}
+&=\E[(S_T-\tau_i-K_i)^+]\geq0.
+\end{align}
+交易成本降低或二手价格上涨不仅提高实际卖出者收入，也提高所有潜在买家的选择权价值。
+
+\section{异质转售溢价下的需求差}
+
+若$v$与$z$独立，式\eqref{eq:heterodemand}简化为对边际分布$F$与$H$的积分。同价需求差为
+\begin{align}
+D_P(p)-D_D(p)
+&=\int\left[F(p)-F(p-z)\right]\dd H(z)\\
+&=\int\left[\int_{p-z}^{p} f(v)\dd v\right]\dd H(z).
+\label{eq:demandgap}
+\end{align}
+当$H$在正值上有质量且$f$在相关区间为正时，需求差为正。若一部分消费者因数字便利具有$z<0$，取消实体版也可能吸引原本未买实体的数字偏好者；但这些人通常在两格式并存时已可购买数字版，因此对“当前实体买家转化”更相关的是条件分布$H(z\mid P\text{ chosen})$。在独立基准中，选择实体的概率随$z$上升；若这一概率在正测度区间严格上升，则该条件分布的一阶矩高于全体分布。
+
+\section{平台利润门槛的固定成本版本}
+
+设转型前实体体系利润为
+\begin{equation}
+\Pi_P=Q_P\mu_P-F_P,
+\end{equation}
+转型后数字体系利润为
+\begin{equation}
+\Pi_D=\kappa Q_P\mu_D-F_D.
+\end{equation}
+数字化有利当且仅当
+\begin{equation}
+\frac{\mu_D}{\mu_P}\geq
+\frac{1}{\kappa}\left[1-\frac{F_P-F_D}{Q_P\mu_P}\right].
+\label{eq:fixedmarginthreshold}
+\end{equation}
+实体净固定成本节约$F_P-F_D$越大，平台越能承受较低的转化率；若数字基础设施新增固定成本很高，门槛反向上升。
+
+\section{把后续持有人加入门槛}
+
+设每份实体新盘平均支持$1+\lambda$名顺序持有人，每名持有人给平台带来互补贡献$a$；数字版每份只支持一名不可转让持有人。实体单位贡献为
+\begin{equation}
+\mu_P=(p_P-c_P)+a(1+\lambda),
+\end{equation}
+数字单位贡献为
+\begin{equation}
+\mu_D=(p_D-c_D)+a+m_D,
+\end{equation}
+其中$m_D$是数字零售内部化的额外贡献。代入式\eqref{eq:fixedmarginthreshold}即可看到：$\lambda$越高、二手玩家的互补收入越大，取消实体盘需要更高的数字零售或成本节约才能补偿。
+
+\section{一手价格对预期残值的传导}
+
+在简化垄断模型中，令需求为$Q=A-B(p-\alpha m)$，边际成本$c$，忽略二手挤出与固定成本。最优价格为
+\begin{equation}
+p^*(m)=\frac{A+B\alpha m+Bc}{2B},
+\end{equation}
+从而
+\begin{equation}
+\frac{\partial p^*}{\partial(\alpha m)}=\frac{1}{2}.
+\end{equation}
+在该线性垄断基准中，预期残值的增加有一半被生产者通过更高毛价格资本化，另一半留给消费者并扩大销量。传导比例并非一般常数；竞争更强时，更多残值可能留给消费者，市场势力更强时传导可能不同。该推导说明生产者即使不收二手分成，也可能从预期残值中获得一手收益。
+
+% =========================================================
+\chapter{说明性校准与敏感性}
+% =========================================================
+
+\section{参数不是估计值}
+
+本附录统一采用估值指数$[0,100]$、标价70的均匀分布校准。它只用于可视化有效价格、转化率和利润门槛，不代表美元、人民币或任何特定地区价格，也不反映索尼真实成本。
+
+\begin{longtable}{rrrrr}
+\caption{净转售溢价、转化率与利润补偿门槛}\label{tab:fullcalibration}\\
+\toprule
+$z$ & 实体需求$D_P$ & 数字需求$D_D$ & $\kappa$ & 所需$\mu_D/\mu_P$\\
+\midrule
+\endfirsthead
+\toprule
+$z$ & 实体需求$D_P$ & 数字需求$D_D$ & $\kappa$ & 所需$\mu_D/\mu_P$\\
+\midrule
+\endhead
+0 & 30 & 30 & 1.000 & 1.000\\
+2.5 & 32.5 & 30 & 0.923 & 1.083\\
+5 & 35 & 30 & 0.857 & 1.167\\
+7.5 & 37.5 & 30 & 0.800 & 1.250\\
+10 & 40 & 30 & 0.750 & 1.333\\
+12.5 & 42.5 & 30 & 0.706 & 1.417\\
+15 & 45 & 30 & 0.667 & 1.500\\
+17.5 & 47.5 & 30 & 0.632 & 1.583\\
+20 & 50 & 30 & 0.600 & 1.667\\
+22.5 & 52.5 & 30 & 0.571 & 1.750\\
+25 & 55 & 30 & 0.545 & 1.833\\
+27.5 & 57.5 & 30 & 0.522 & 1.917\\
+30 & 60 & 30 & 0.500 & 2.000\\
+\bottomrule
+\end{longtable}
+
+\section{价格补偿、便利补偿与权利补偿等价}
+
+令数字版相对实体版的额外便利为$c$，锁定风险损失为$\ell$，转售期权为$\Omega$。净溢价为$z=\Omega-c+\ell$（忽略其他属性）。要保持购买阈值，可采取任一组合
+\begin{equation}
+\Delta p+c-\ell\geq\Omega,
+\label{eq:compmix}
+\end{equation}
+其中$\Delta p=p_P-p_D$是数字版降价。即使不降价，充分退款、永久离线权、跨设备使用和高价值订阅也可能降低$z$；反之，强制联网或撤销风险提高$\ell$，使所需补偿更大。
+
+\section{资本化与挤出的三种情景}
+
+令$B=1$、$\alpha=15$。若二手挤出$\gamma=5$，则$\eta=10$，可转售性净增一手需求；若$\gamma=15$，净效应为零；若$\gamma=25$，净减一手需求10。再加入实体固定成本后，即使第一种情景也可能私人上选择数字化；加入二手玩家互补收入后，第三种情景也可能被部分抵消。
+
+\begin{table}[H]
+\centering
+\caption{相同转售资本化下的三种二手挤出情景}
+\label{tab:scenarios}
+\begin{tabular}{lrrrr}
+\toprule
+情景 & $B\alpha$ & $\gamma$ & $\eta$ & 一手需求方向\\
+\midrule
+资本化主导 & 15 & 5 & $+10$ & 增加\\
+恰好抵消 & 15 & 15 & 0 & 不变\\
+挤出主导 & 15 & 25 & $-10$ & 减少\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================
+\chapter{数据、引用与可复核说明}
+% =========================================================
+
+\section{数据口径}
+
+图\ref{fig:digitalshare}使用索尼各财年第四季度补充资料披露的完整游戏数字下载年度比例：FY2020为65\%、FY2021为66\%、FY2022为67\%、FY2023为70\%、FY2024为76\%、FY2025为78\%。同期官方完整游戏总单位数依次约为3.388亿、3.032亿、2.642亿、2.864亿、3.033亿和3.179亿。索尼定义数字比例为PS4与PS5数字完整游戏单位数除以完整游戏总单位数。以$Q^{ND}_t\approx Q^{Total}_t(1-s^D_t)$作粗略反推，非数字完整游戏单位约为1.186亿、1.031亿、8720万、8590万、7280万和6990万，FY2020至FY2025约下降41\%。该计算只用于量级判断：年度比例经过四舍五入，总量包含捆绑软件，FY2020资料还说明软件单位已重分类以纳入下载专属、VR及捆绑软件；各年也可能存在分类调整。因此，它不是零售光盘出货的精确序列，更不用于精细结构估计\citep{sonyfy20,sonyfy21,sonyfy22,sonyfy23,sonyfy24,sonyfy25}。
+
+表\ref{tab:revenuecategories}来自索尼FY2025补充资料第12页。实体软件、数字软件、追加内容和网络服务的定义不同，本文没有将它们相除以计算消费者格式份额或利润率。
+
+\section{可复核性清单}
+
+本文的主要可复核命题如下：
+\begin{enumerate}
+  \item 政策日期与范围可由PlayStation官方公告核验\citep{sonyblog2026}；
+  \item FY2025数字单位比例、销量和收入类别可由Sony Group补充资料核验\citep{sonyfy25}；
+  \item 二手市场对生产者利润的符号不确定，可由耐用品文献和Chen等人的校准结果核验\citep{chen2013}；
+  \item 日本电子游戏结构模型的反事实结果可由Ishihara与Ching工作论文核验\citep{ishihara2016}；
+  \item 式\eqref{eq:zi}至式\eqref{eq:fixedmarginthreshold}为本文模型推导，可直接由所列假设复算；
+  \item 所有数值校准均在表\ref{tab:conversion}、表\ref{tab:fullcalibration}和相应公式中给出，不使用不可见的专有数据。
+\end{enumerate}
+
+% =========================================================
+% 参考文献：论文主体到此完整结束
+% =========================================================
+\backmatter
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{thebibliography}{99}
+
+\bibitem[Akerlof(1970)]{akerlof1970}
+Akerlof, George A. 1970. ``The Market for `Lemons': Quality Uncertainty and the Market Mechanism.'' \emph{Quarterly Journal of Economics}, 84(3): 488--500.
+
+\bibitem[Anderson and Ginsburgh(1994)]{anderson1994}
+Anderson, Simon P., and Victor A. Ginsburgh. 1994. ``Price Discrimination via Second-Hand Markets.'' \emph{European Economic Review}, 38(1): 23--44.
+
+\bibitem[Armstrong(2006)]{armstrong2006}
+Armstrong, Mark. 2006. ``Competition in Two-Sided Markets.'' \emph{RAND Journal of Economics}, 37(3): 668--691.
+
+\bibitem[Bulow(1982)]{bulow1982}
+Bulow, Jeremy I. 1982. ``Durable-Goods Monopolists.'' \emph{Journal of Political Economy}, 90(2): 314--332.
+
+\bibitem[California Legislature(2024)]{california2024}
+California Legislature. 2024. \emph{AB-2426: Consumer Protection---False Advertising---Digital Goods}. Chaptered September 24, 2024; effective January 1, 2025.
+
+\bibitem[Chen et al.(2013)]{chen2013}
+Chen, Jiawei, Susanna Esteban, and Matthew Shum. 2013. ``When Do Secondary Markets Harm Firms?'' \emph{American Economic Review}, 103(7): 2911--2934. DOI: \href{https://doi.org/10.1257/aer.103.7.2911}{10.1257/aer.103.7.2911}.
+
+\bibitem[Coase(1972)]{coase1972}
+Coase, Ronald H. 1972. ``Durability and Monopoly.'' \emph{Journal of Law and Economics}, 15(1): 143--149.
+
+\bibitem[Farrell and Klemperer(2007)]{farrell2007}
+Farrell, Joseph, and Paul Klemperer. 2007. ``Coordination and Lock-In: Competition with Switching Costs and Network Effects.'' In \emph{Handbook of Industrial Organization}, Vol. 3, 1967--2072. Elsevier.
+
+\bibitem[Hagiu and Wright(2015)]{hagiu2015}
+Hagiu, Andrei, and Julian Wright. 2015. ``Multi-Sided Platforms.'' \emph{International Journal of Industrial Organization}, 43: 162--174.
+
+\bibitem[Hendel and Lizzeri(1999)]{hendel1999}
+Hendel, Igal, and Alessandro Lizzeri. 1999. ``Interfering with Secondary Markets.'' \emph{RAND Journal of Economics}, 30(1): 1--21.
+
+\bibitem[Ishihara and Ching(2016)]{ishihara2016}
+Ishihara, Masakazu, and Andrew T. Ching. 2016. ``Dynamic Demand for New and Used Durable Goods without Physical Depreciation: The Case of Japanese Video Games.'' Rotman School of Management Working Paper No. 2189871, revised 2018. \href{https://ssrn.com/abstract=2189871}{SSRN 2189871}.
+
+\bibitem[Liebowitz(1982)]{liebowitz1982}
+Liebowitz, S. J. 1982. ``Durability, Market Structure, and New-Used Goods Models.'' \emph{American Economic Review}, 72(4): 816--824.
+
+\bibitem[Rochet and Tirole(2003)]{rochet2003}
+Rochet, Jean-Charles, and Jean Tirole. 2003. ``Platform Competition in Two-Sided Markets.'' \emph{Journal of the European Economic Association}, 1(4): 990--1029.
+
+\bibitem[Rust(1985)]{rust1985}
+Rust, John. 1985. ``Stationary Equilibrium in a Market for Durable Assets.'' \emph{Econometrica}, 53(4): 783--805.
+
+\bibitem[Sony Interactive Entertainment(2026)]{sonyblog2026}
+Sony Interactive Entertainment. 2026. ``Physical Disc Production Ending in January 2028 for New Games Releasing on PlayStation Consoles.'' \emph{PlayStation.Blog}, July 1, 2026. \href{https://blog.playstation.com/2026/07/01/physical-disc-production-ending-in-january-2028-for-new-games-releasing-on-playstation-consoles/}{官方公告}.
+
+\bibitem[Sony Group(2021)]{sonyfy20}
+Sony Group Corporation. 2021. \emph{Supplemental Information for the Consolidated Financial Results for the Fourth Quarter Ended March 31, 2021}. April 28, 2021.
+
+\bibitem[Sony Group(2022)]{sonyfy21}
+Sony Group Corporation. 2022. \emph{Supplemental Information for the Consolidated Financial Results for the Fourth Quarter Ended March 31, 2022}. May 10, 2022.
+
+\bibitem[Sony Group(2023)]{sonyfy22}
+Sony Group Corporation. 2023. \emph{Supplemental Information for the Consolidated Financial Results for the Fourth Quarter Ended March 31, 2023}. April 28, 2023.
+
+\bibitem[Sony Group(2024)]{sonyfy23}
+Sony Group Corporation. 2024. \emph{Supplemental Information for the Consolidated Financial Results for the Fourth Quarter Ended March 31, 2024}. May 14, 2024.
+
+\bibitem[Sony Group(2025)]{sonyfy24}
+Sony Group Corporation. 2025. \emph{Supplemental Information for the Consolidated Financial Results for the Fourth Quarter Ended March 31, 2025}. May 14, 2025.
+
+\bibitem[Sony Group(2026)]{sonyfy25}
+Sony Group Corporation. 2026. \emph{Supplemental Information for the Consolidated Financial Results for the Fourth Quarter Ended March 31, 2026}. May 8, 2026. \href{https://www.sony.com/en/SonyInfo/IR/library/presen/er/pdf/25q4_supplement.pdf}{官方PDF}.
+
+\bibitem[Stolyarov(2002)]{stolyarov2002}
+Stolyarov, Dmitriy. 2002. ``Turnover of Used Durables in a Stationary Equilibrium.'' \emph{Journal of Economic Theory}, 103(1): 191--207.
+
+\bibitem[Swan(1970)]{swan1970}
+Swan, Peter L. 1970. ``Durability of Consumption Goods.'' \emph{American Economic Review}, 60(5): 884--894.
+
+\bibitem[Reuters(2026)]{reuters2026}
+Reuters. 2026. ``Sony to End Discs for New PlayStation Releases as Gaming Shifts Online.'' July 1, 2026.
+
+\bibitem[Varian(2000)]{varian2000}
+Varian, Hal R. 2000. ``Buying, Sharing and Renting Information Goods.'' \emph{Journal of Industrial Economics}, 48(4): 473--488.
+
+\bibitem[Waldman(1993)]{waldman1993}
+Waldman, Michael. 1993. ``A New Perspective on Planned Obsolescence.'' \emph{Quarterly Journal of Economics}, 108(1): 273--283.
+
+\bibitem[Capitol Records v. ReDigi(2018)]{redigi2018}
+\emph{Capitol Records, LLC v. ReDigi Inc.}, 910 F.3d 649 (2d Cir. 2018).
+
+\bibitem[UsedSoft v. Oracle(2012)]{usedsoft2012}
+Court of Justice of the European Union. 2012. \emph{UsedSoft GmbH v. Oracle International Corp.}, Case C-128/11, Judgment of July 3, 2012.
+
+\bibitem[Tom Kabinet(2019)]{tomkabinet2019}
+Court of Justice of the European Union. 2019. \emph{Nederlands Uitgeversverbond and Groep Algemene Uitgevers v. Tom Kabinet}, Case C-263/18, Judgment of December 19, 2019.
+
+\end{thebibliography}
+
+% =========================================================
+% 通俗版：置于完整论文之后
+% =========================================================
+\cleardoublepage
+\part*{通俗解读}
+\addcontentsline{toc}{part}{通俗解读}
+\chapter*{一张光盘不是两份游戏，而是一把可以转手的钥匙}
+\addcontentsline{toc}{chapter}{通俗解读：一张光盘不是两份游戏，而是一把可以转手的钥匙}
+
+\section*{先把争论中的两个半真相拆开}
+
+第一种说法是：“一张盘被三个人依次玩，厂商只收了一次钱，所以二手盘让厂商吃亏。”它说对了二手盘会与未来新盘竞争，却把一手买家为何愿意花高价买盘漏掉了。
+
+第二种说法是：“因为能转卖，一手盘一定卖得更多，所以二手盘肯定帮厂商赚钱。”它说对了转售残值会提高首购意愿，却漏掉了二手盘回流后确实会抢走一部分新盘销量。
+
+完整答案是：\textbf{二手盘同时踩油门和刹车。}哪一个更强，要看游戏类型、二手价格、回流速度、交易成本、数字版便利、DLC收入和发行商定价。
+
+\section*{为什么你的“回血”直觉在经济学上成立}
+
+假设一张新盘标价70。你预计通关后能以25卖掉，但要花5元交易成本，而且留下来收藏对你值5元。那么转售权不是值25，而大约值
+\[
+25-5-5=15.
+\]
+你面对的有效价格接近55，而不是70。数字版如果也卖70，又不能转让，就不是“相同价格的同一商品”，而是拿走了一项值15的权利。
+
+这项权利像保险。你现在不确定会不会喜欢、会不会一周通关、会不会需要现金。能卖掉意味着最坏情况没有那么坏。最后没有出售，也不代表购买时的退出权没有价值。
+
+在论文的简单例子里，玩家估值在0到100之间均匀分布，标价70。若转售权净值为15，实体盘会吸引估值至少55的人；同价数字版只吸引估值至少70的人。原实体盘买家中只有三分之二会转化，另外三分之一不是突然“讨厌游戏”，而是70已经超过其愿意为不可转让版本支付的价格。
+
+\section*{二手盘为何不是盗版}
+
+盗版通常是增加一份可同时使用的副本。合法二手盘转让则是：卖家交出盘，失去访问；买家得到盘，取得访问。一份权利换了主人，而不是凭空变成两份。
+
+游戏代码当然可以低成本复制，但平台用版权、认证和账户把合法访问做成稀缺权利。实体盘的特别之处，是它把这项权利放在一个可以交给别人的物体里。数字版把权利绑在账户上，技术上更方便，却通常不允许转让。
+
+\section*{索尼真正算的账，比“少卖一份”大得多}
+
+可以把索尼想成同时经营五种生意的人：修路的、收过路费的、开商店的、卖汽车的、自己也生产一部分货物的。它不只关心某款游戏首售多少，还关心商店分成、订阅、DLC、广告、硬件和用户是否留在生态里。
+
+停止实体盘至少有五本账：
+
+\begin{enumerate}
+  \item \textbf{供应链账。}压盘、包装、运输、库存、退货和地区版本有固定成本。实体量越小，每张盘分摊的成本越高，最后会出现“即使还有忠实顾客，也养不起整套渠道”的门槛。
+  \item \textbf{商店账。}数字交易更直接地经过PlayStation Store，平台能掌握支付、促销、数据和用户关系。
+  \item \textbf{价格控制账。}实体库存会清仓，二手盘会降价，零售商会竞争。数字独占让平台更容易决定什么时候打折、打几折、放不放订阅。
+  \item \textbf{硬件账。}新游戏不再需要光盘，未来主机更容易把光驱做成可选项，节省物料和空间。
+  \item \textbf{流失账。}一部分人不会同价转数字，会少买游戏、少买DLC、少订阅，甚至换平台。这个损失必须从前四本账中扣掉。
+\end{enumerate}
+
+所以，索尼的决定很可能不是单纯觉得“二手玩家占便宜”，而是认为：实体渠道的成本和外部竞争已经大到不值得保留，而数字渠道多赚的单位利润与控制价值足以覆盖流失。
+
+\section*{为什么“已有78\%数字销量”不能证明剩下的人会转化}
+
+这78\%里有很多游戏本来就只有数字版，也有捆绑、促销、不同价格和不同类型。它回答的是“已经成交的游戏中多少是数字交易”，没有回答“同一游戏同一价格同时有实体和数字时，实体买家为何选择实体”。
+
+剩下的22\%恰好可能是最重视转售、收藏、礼品、现金购买和长期访问的人。用多数人的行为推断少数人的偏好，是把选择差异抹掉了。
+
+\section*{从更繁荣的市场看，不应把塑料神化}
+
+数字复制便宜，从纯技术效率看，最好是卖家和买家都能继续玩，而不是必须把同一张盘在两人之间搬来搬去。实体二手市场之所以重要，不是因为塑料本身高贵，而是它提供了数字商店没有提供的东西：退出权、残值、低价层级、独立零售竞争和长期可占有的凭证。
+
+因此，合理目标不是强迫所有游戏永远压盘，而是让数字市场提供同等或更好的制度功能。若数字版更便宜、可退款、能转让或回购、可以长期离线、停服时自动解锁，那么取消塑料可能是效率进步。若数字版仍卖原价，又拿走转售和长期权利，那更像有效涨价与市场封闭。
+
+\section*{比“保留实体盘”更好的方案}
+
+最直接的办法是可转让数字许可证：一份游戏同一时间只有一个账户能运行，转让后卖家失效、买家获得权利。平台可以从每次转售收取适度分成，也可以规定首发后30或90天才能转售，以保护首发窗口。
+
+另一个办法是官方回购。平台给出透明的回购价，把余额用于下一款游戏。这复制了以旧换新的预算循环，同时不需要制造和运输光盘。试玩、合理退款、短期租赁和订阅可以解决“买错了”的风险；小批量收藏版和外置光驱可以服务真正愿意为实体保存支付成本的人。
+
+最重要的是停服保障：平台应事先说明游戏是否能永久离线、多久需要联网、商店或服务器关闭后如何解锁、账号能否继承。数字权利越可信，玩家要求的风险折价越低，市场也越容易长期繁荣。
+
+\section*{一句话回答}
+
+\begin{findingbox}[通俗版结论]
+你的判断抓住了关键：可转售性会被买家计入一手盘价值，所以取消实体盘而维持数字版原价，不能期待所有实体买家无损转化。但二手盘也会挤出后续新售，净效应必须实证估计。索尼更可能是在用部分需求流失换取供应链退出、商店利润和平台控制；从市场繁荣角度，最优答案不是守住塑料，而是让低成本的数字分发同时具备可转让、可退款、可保存和受竞争约束的权利设计。
+\end{findingbox}
+
+\vfill
+\begin{center}
+\small\color{black!65}
+本文完。理论与校准均可由正文公式复核；政策事实截至\ReportDate。
+\end{center}
+
+\end{document}
